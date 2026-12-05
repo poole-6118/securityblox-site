@@ -42,47 +42,52 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center gradient-bg grid-pattern pt-20 overflow-hidden">
-        {/* Animated background elements */}
+        {/* Animated background elements - MOBILE FRIENDLY */}
         
-        {/* Morphing blobs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 blur-3xl animate-morph"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 blur-3xl animate-morph" style={{animationDelay: '2s'}}></div>
+        {/* Morphing blobs - visible on all devices */}
+        <div className="absolute top-20 left-0 w-72 h-72 sm:w-96 sm:h-96 bg-blue-500/20 blur-3xl animate-morph"></div>
+        <div className="absolute bottom-20 right-0 w-64 h-64 sm:w-80 sm:h-80 bg-purple-500/20 blur-3xl animate-morph" style={{animationDelay: '2s'}}></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-500/10 blur-3xl animate-morph" style={{animationDelay: '4s'}}></div>
         
-        {/* Rotating rings */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none hidden lg:block">
+        {/* Rotating rings - ALL DEVICES */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] lg:w-[600px] lg:h-[600px] pointer-events-none">
           {/* Outer ring */}
-          <div className="absolute inset-0 border border-blue-500/10 rounded-full animate-rotate"></div>
+          <div className="absolute inset-0 border-2 border-blue-500/20 rounded-full animate-rotate"></div>
           {/* Middle ring */}
-          <div className="absolute inset-12 border border-blue-500/20 rounded-full animate-rotate-reverse"></div>
-          {/* Inner ring */}
-          <div className="absolute inset-24 border border-blue-500/10 rounded-full animate-rotate" style={{animationDuration: '15s'}}></div>
+          <div className="absolute inset-6 sm:inset-10 lg:inset-12 border border-blue-500/30 rounded-full animate-rotate-reverse"></div>
+          {/* Inner ring with glow */}
+          <div className="absolute inset-12 sm:inset-20 lg:inset-24 border border-blue-400/20 rounded-full animate-rotate" style={{animationDuration: '15s'}}></div>
           
-          {/* Orbiting dots */}
-          <div className="absolute top-1/2 left-1/2 w-3 h-3 bg-blue-500 rounded-full animate-orbit" style={{animationDuration: '12s'}}></div>
-          <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-purple-500 rounded-full animate-orbit" style={{animationDuration: '18s', animationDelay: '3s'}}></div>
-          <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-cyan-500 rounded-full animate-orbit" style={{animationDuration: '25s', animationDelay: '7s'}}></div>
+          {/* Orbiting dots - visible on all */}
+          <div className="absolute top-1/2 left-1/2 w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full shadow-lg shadow-blue-500/50 animate-orbit" style={{animationDuration: '12s'}}></div>
+          <div className="absolute top-1/2 left-1/2 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-500 rounded-full shadow-lg shadow-purple-500/50 animate-orbit" style={{animationDuration: '18s', animationDelay: '3s'}}></div>
+          <div className="absolute top-1/2 left-1/2 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-cyan-400 rounded-full shadow-lg shadow-cyan-400/50 animate-orbit" style={{animationDuration: '25s', animationDelay: '7s'}}></div>
         </div>
         
-        {/* Floating particles */}
-        <div className="absolute inset-0 pointer-events-none hidden md:block">
-          <div className="absolute top-20 left-[10%] w-1 h-1 bg-blue-400 rounded-full animate-particle"></div>
-          <div className="absolute top-40 left-[20%] w-1.5 h-1.5 bg-blue-500 rounded-full animate-particle" style={{animationDelay: '1s'}}></div>
-          <div className="absolute top-60 left-[15%] w-1 h-1 bg-cyan-400 rounded-full animate-particle" style={{animationDelay: '2s'}}></div>
-          <div className="absolute top-32 right-[10%] w-1 h-1 bg-purple-400 rounded-full animate-particle" style={{animationDelay: '0.5s'}}></div>
-          <div className="absolute top-48 right-[20%] w-1.5 h-1.5 bg-blue-400 rounded-full animate-particle" style={{animationDelay: '1.5s'}}></div>
-          <div className="absolute top-72 right-[15%] w-1 h-1 bg-cyan-500 rounded-full animate-particle" style={{animationDelay: '2.5s'}}></div>
-          <div className="absolute bottom-40 left-[25%] w-1 h-1 bg-purple-500 rounded-full animate-particle" style={{animationDelay: '3s'}}></div>
-          <div className="absolute bottom-60 right-[25%] w-1.5 h-1.5 bg-blue-500 rounded-full animate-particle" style={{animationDelay: '3.5s'}}></div>
+        {/* Floating particles - ALL DEVICES */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-24 left-[5%] w-1.5 h-1.5 bg-blue-400 rounded-full shadow-sm shadow-blue-400 animate-particle"></div>
+          <div className="absolute top-40 left-[15%] w-2 h-2 bg-blue-500 rounded-full shadow-sm shadow-blue-500 animate-particle" style={{animationDelay: '1s'}}></div>
+          <div className="absolute top-56 left-[8%] w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-sm shadow-cyan-400 animate-particle" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-32 right-[5%] w-1.5 h-1.5 bg-purple-400 rounded-full shadow-sm shadow-purple-400 animate-particle" style={{animationDelay: '0.5s'}}></div>
+          <div className="absolute top-48 right-[15%] w-2 h-2 bg-blue-400 rounded-full shadow-sm shadow-blue-400 animate-particle" style={{animationDelay: '1.5s'}}></div>
+          <div className="absolute top-64 right-[8%] w-1.5 h-1.5 bg-cyan-500 rounded-full shadow-sm shadow-cyan-500 animate-particle" style={{animationDelay: '2.5s'}}></div>
+          <div className="absolute bottom-32 left-[20%] w-1.5 h-1.5 bg-purple-500 rounded-full shadow-sm shadow-purple-500 animate-particle" style={{animationDelay: '3s'}}></div>
+          <div className="absolute bottom-48 right-[20%] w-2 h-2 bg-blue-500 rounded-full shadow-sm shadow-blue-500 animate-particle" style={{animationDelay: '3.5s'}}></div>
         </div>
 
-        {/* Pulsing shield icon - left side */}
-        <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden xl:block">
-          <Shield className="w-16 h-16 text-blue-500/30 animate-shield-pulse" />
+        {/* Pulsing corner accents - ALL DEVICES */}
+        <div className="absolute top-24 left-4 sm:left-8">
+          <div className="w-8 h-8 sm:w-12 sm:h-12 border border-blue-500/30 rounded-lg animate-pulse-ring"></div>
         </div>
-        
-        {/* Pulsing lock icon - right side */}
-        <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block">
-          <Lock className="w-16 h-16 text-purple-500/30 animate-shield-pulse" style={{animationDelay: '1s'}} />
+        <div className="absolute top-24 right-4 sm:right-8">
+          <div className="w-8 h-8 sm:w-12 sm:h-12 border border-purple-500/30 rounded-lg animate-pulse-ring" style={{animationDelay: '1.5s'}}></div>
+        </div>
+        <div className="absolute bottom-32 left-4 sm:left-8">
+          <div className="w-6 h-6 sm:w-10 sm:h-10 border border-cyan-500/30 rounded-full animate-pulse-ring" style={{animationDelay: '0.5s'}}></div>
+        </div>
+        <div className="absolute bottom-32 right-4 sm:right-8">
+          <div className="w-6 h-6 sm:w-10 sm:h-10 border border-blue-500/30 rounded-full animate-pulse-ring" style={{animationDelay: '2s'}}></div>
         </div>
         
         <div className="mx-auto max-w-6xl px-6 py-24 text-center relative z-10">
