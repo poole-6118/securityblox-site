@@ -8,7 +8,10 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-[#0a0a0f]/80 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Image src="/logo-transparent.png" alt="SecurityBlox" width={180} height={50} className="h-14 w-auto" />
+            <div className="flex items-center gap-2">
+              <div className="w-9 h-9 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center font-bold text-white text-sm">SB</div>
+              <span className="text-xl font-semibold"><span className="text-white">SECURITY</span><span className="text-blue-400">BLOX</span></span>
+            </div>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             <a href="#services" className="hover:text-white transition-colors">Services</a>
@@ -264,7 +267,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
-              <Image src="/logo-transparent.png" alt="SecurityBlox" width={160} height={45} className="h-12 w-auto" />
+              <div className="flex items-center gap-2">
+              <div className="w-7 h-7 bg-gradient-to-br from-blue-400 to-blue-600 rounded-md flex items-center justify-center font-bold text-white text-xs">SB</div>
+              <span className="font-semibold"><span className="text-white">SECURITY</span><span className="text-blue-400">BLOX</span></span>
+            </div>
             </div>
             <div className="text-sm text-zinc-500">
               © 2026 SecurityBlox. All rights reserved.
