@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Program Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZATION - CHANGE THESE FOR EACH CLIENT ===== */
+:root {
+  --client-name: "Your Company";
+  --accent: #3b82f6;         /* Primary blue - change for client branding */
+  --accent-light: #60a5fa;
+}
+/* ===== END CUSTOMIZATION ===== */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f7, #0a0a0f);
+  --card: light-dark(#ffffff, #18181b);
+  --line: light-dark(#e4e4e7, #27272a);
+  --ink: light-dark(#18181b, #fafafa);
+  --muted: light-dark(#71717a, #a1a1aa);
+  --l1: #ef4444; --l2: #f97316; --l3: #eab308; --l4: #22c55e; --l5: #3b82f6;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { 
+  background: var(--bg); 
+  color: var(--ink); 
+  font: 15px/1.6 var(--sans);
+  min-height: 100vh;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+header { 
+  padding: 20px 0; 
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font: 600 20px var(--sans); color: var(--accent); }
+nav { display: flex; gap: 24px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 80px 0; text-align: center; }
+.hero h1 { font: 700 48px/1.1 var(--sans); letter-spacing: -0.02em; margin-bottom: 16px; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
+.btn { 
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: white; 
+  font: 500 14px var(--sans); 
+  padding: 12px 24px; border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+
+/* Stats */
+.stats { 
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 24px; padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stat { text-align: center; }
+.stat-num { font: 700 36px var(--sans); color: var(--accent); }
+.stat-label { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* Sections */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+section h2 { font: 600 28px var(--sans); margin-bottom: 12px; }
+section .subtitle { color: var(--muted); margin-bottom: 32px; }
+
+/* Maturity Levels */
+.levels { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.level-btn { 
+  display: flex; flex-direction: column; align-items: center;
+  padding: 12px 20px; border-radius: 12px;
+  background: var(--card); border: 2px solid var(--line);
+  cursor: pointer; transition: all 0.2s;
+}
+.level-btn.active { border-color: var(--accent); }
+.level-num { 
+  width: 32px; height: 32px; border-radius: 8px; 
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 600; margin-bottom: 4px;
+}
+.level-btn span { font-size: 12px; color: var(--muted); }
+.l1 { background: var(--l1); } .l2 { background: var(--l2); } 
+.l3 { background: var(--l3); } .l4 { background: var(--l4); } .l5 { background: var(--l5); }
+
+.level-detail { 
+  background: var(--card); border: 1px solid var(--line); 
+  border-radius: 16px; padding: 24px;
+}
+.level-detail h3 { font-size: 20px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+.level-detail .summary { color: var(--muted); margin-bottom: 16px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.detail-box { background: var(--bg); border-radius: 8px; padding: 16px; }
+.detail-box label { font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-box p { margin-top: 4px; }
+
+/* Functions */
+.functions { display: flex; flex-direction: column; gap: 16px; }
+.function { 
+  background: var(--card); border: 1px solid var(--line); 
+  border-radius: 16px; padding: 20px;
+}
+.function-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.function-num { 
+  width: 40px; height: 40px; border-radius: 10px; 
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent); font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.function h3 { font-size: 18px; }
+.function h3 span { color: var(--muted); font-weight: 400; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic { 
+  background: var(--bg); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 6px; font-size: 13px;
+}
+
+/* Cycle */
+.cycle-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.step { 
+  background: var(--card); border: 1px solid var(--line); 
+  border-radius: 12px; padding: 20px;
+  display: flex; gap: 16px;
+}
+.step-num { 
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: white; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.step h4 { font-size: 16px; margin-bottom: 4px; }
+.step h4 span { color: var(--muted); font-weight: 400; }
+.step p { font-size: 13px; color: var(--muted); }
+
+/* Footer */
+footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* Dark mode toggle */
+.theme-toggle { 
+  background: var(--card); border: 1px solid var(--line);
+  padding: 8px 12px; border-radius: 6px; cursor: pointer;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="logo">Security Program Model</div>
+    <nav>
+      <a href="#maturity">Maturity</a>
+      <a href="#functions">Functions</a>
+      <a href="#cycle">Methodology</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Your <span>Security Program</span> at a Glance</h1>
+    <p>One model to explain, measure, and run your security program. 30 topics, 5 functions, measurable maturity.</p>
+    <a href="#maturity" class="btn">Explore the Model →</a>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Functions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Security Topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Maturity Levels</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Cycle Steps</div>
+    </div>
+  </div>
+
+  <section id="maturity">
+    <h2>5-Level Maturity Scale</h2>
+    <p class="subtitle">Each topic is rated 1-5. The scale is consistent across all topics.</p>
+    
+    <div class="levels">
+      <button class="level-btn active" data-level="1">
+        <div class="level-num l1">1</div>
+        <span>Initial</span>
+      </button>
+      <button class="level-btn" data-level="2">
+        <div class="level-num l2">2</div>
+        <span>Repeatable</span>
+      </button>
+      <button class="level-btn" data-level="3">
+        <div class="level-num l3">3</div>
+        <span>Defined</span>
+      </button>
+      <button class="level-btn" data-level="4">
+        <div class="level-num l4">4</div>
+        <span>Managed</span>
+      </button>
+      <button class="level-btn" data-level="5">
+        <div class="level-num l5">5</div>
+        <span>Optimized</span>
+      </button>
+    </div>
+
+    <div class="level-detail" id="level-detail">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <section id="functions">
+    <h2>5 Functions, 30 Topics</h2>
+    <p class="subtitle">Based on the NIST Cybersecurity Framework, covering the full scope.</p>
+    
+    <div class="functions">
+      <div class="function">
+        <div class="function-header">
+          <div class="function-num">1</div>
+          <h3>Govern <span>— Strategy, policy, budget and oversight</span></h3>
+        </div>
+        <div class="topics">
+          <span class="topic">Security Governance</span>
+          <span class="topic">Data Governance</span>
+          <span class="topic">Standards & Privacy</span>
+          <span class="topic">Security Budget</span>
+        </div>
+      </div>
+      <div class="function">
+        <div class="function-header">
+          <div class="function-num">2</div>
+          <h3>Identify <span>— Assets, risks, threats and third parties</span></h3>
+        </div>
+        <div class="topics">
+          <span class="topic">Asset Management</span>
+          <span class="topic">Risk & Threats</span>
+          <span class="topic">Threat Intelligence</span>
+          <span class="topic">Third Party Risk</span>
+        </div>
+      </div>
+      <div class="function">
+        <div class="function-header">
+          <div class="function-num">3</div>
+          <h3>Protect <span>— Controls across endpoints, network, identity, cloud</span></h3>
+        </div>
+        <div class="topics">
+          <span class="topic">Endpoint & MDM</span>
+          <span class="topic">Network Security</span>
+          <span class="topic">Vulnerability Mgmt</span>
+          <span class="topic">Identity & Access</span>
+          <span class="topic">Cloud Security</span>
+          <span class="topic">Secure Development</span>
+          <span class="topic">Security Awareness</span>
+          <span class="topic">Data Loss Protection</span>
+          <span class="topic">Encryption</span>
+          <span class="topic">Physical Security</span>
+          <span class="topic">Mobile Security</span>
+          <span class="topic">Hardening</span>
+          <span class="topic">SaaS Security</span>
+          <span class="topic">IoT/OT Security</span>
+          <span class="topic">AI Security</span>
+          <span class="topic">Brand Protection</span>
+        </div>
+      </div>
+      <div class="function">
+        <div class="function-header">
+          <div class="function-num">4</div>
+          <h3>Detect <span>— Logging, monitoring and alerting</span></h3>
+        </div>
+        <div class="topics">
+          <span class="topic">Security Logging</span>
+          <span class="topic">Security Monitoring</span>
+        </div>
+      </div>
+      <div class="function">
+        <div class="function-header">
+          <div class="function-num">5</div>
+          <h3>Respond & Recover <span>— SOC, incidents and business continuity</span></h3>
+        </div>
+        <div class="topics">
+          <span class="topic">Security Operations</span>
+          <span class="topic">Incident Management</span>
+          <span class="topic">BCM & DR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cycle">
+    <h2>The 7-Step Cycle</h2>
+    <p class="subtitle">A continuous improvement cycle that keeps the program moving forward.</p>
+    
+    <div class="cycle-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Understand <span>the business context</span></h4>
+          <p>Objectives and threats are confirmed. Everything depends on them.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Assess <span>every topic</span></h4>
+          <p>Each owner rates their topic against the scale, with evidence.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Measure <span>with KPIs</span></h4>
+          <p>Owners deliver their topic's KPI values every period.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>Plan <span>the next steps</span></h4>
+          <p>Targets, gaps and initiatives tied to the budget.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h4>Manage <span>the work</span></h4>
+          <p>Initiatives run, risks treated, findings closed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <h4>Check <span>that it worked</span></h4>
+          <p>Audits, pentests, control checks and KPI trends.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div>
+          <h4>Report <span>to leadership</span></h4>
+          <p>Management gets detail; the board gets posture and decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Security Program Model · Powered by SecurityBlox
+  </div>
+</footer>
+
+<script>
+const LEVELS = {
+  1: {
+    name: 'Initial',
+    summary: 'Ad hoc and reactive; depends on individuals.',
+    people: 'No clear owner; done by whoever is available.',
+    process: 'Undocumented and inconsistent.',
+    technology: 'Little or none, unmanaged.',
+    evidence: 'Hardly any.'
+  },
+  2: {
+    name: 'Repeatable',
+    summary: 'Basics are done the same way most of the time.',
+    people: 'An informal owner and some know-how.',
+    process: 'Partly documented, repeated by habit.',
+    technology: 'Tooling covers part of the scope.',
+    evidence: 'Some records, with gaps.'
+  },
+  3: {
+    name: 'Defined',
+    summary: 'Documented, standardized and applied across the organization.',
+    people: 'Clear owner and roles; staff are trained.',
+    process: 'Documented, approved and applied across the organization.',
+    technology: 'Tooling covers the agreed scope.',
+    evidence: 'Policy and procedure, plus records.'
+  },
+  4: {
+    name: 'Managed',
+    summary: 'Measured with KPIs and steered on the results.',
+    people: 'The owner reviews KPIs and acts on them.',
+    process: 'Measured, with targets and regular reviews.',
+    technology: 'Integrated and monitored, with alerts.',
+    evidence: 'KPI trends, review minutes and audit results.'
+  },
+  5: {
+    name: 'Optimized',
+    summary: 'Continuously improved and largely automated.',
+    people: 'Improvement is part of the job; lessons are shared.',
+    process: 'Tuned from metrics, incidents and benchmarks.',
+    technology: 'Automated and self-checking.',
+    evidence: 'Improvement history and automated reports.'
+  }
+};
+
+function showLevel(n) {
+  const l = LEVELS[n];
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b.dataset.level == n));
+  document.getElementById('level-detail').innerHTML = `
+    <h3><span class="level-num l${n}" style="display:inline-flex;width:28px;height:28px;font-size:14px">${n}</span> ${l.name}</h3>
+    <p class="summary">${l.summary}</p>
+    <div class="detail-grid">
+      <div class="detail-box"><label>People</label><p>${l.people}</p></div>
+      <div class="detail-box"><label>Process</label><p>${l.process}</p></div>
+      <div class="detail-box"><label>Technology</label><p>${l.technology}</p></div>
+      <div class="detail-box"><label>Evidence</label><p>${l.evidence}</p></div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('.level-btn').forEach(btn => {
+  btn.addEventListener('click', () => showLevel(btn.dataset.level));
+});
+
+showLevel(1);
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  if (html.style.colorScheme === 'dark') {
+    html.style.colorScheme = 'light';
+    btn.textContent = '🌙 Dark';
+  } else {
+    html.style.colorScheme = 'dark';
+    btn.textContent = '☀️ Light';
+  }
+}
+</script>
+</body>
+</html>
