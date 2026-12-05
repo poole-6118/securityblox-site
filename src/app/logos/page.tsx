@@ -1,246 +1,73 @@
-export default function LogoVariations() {
+import Image from 'next/image';
+
+const logos = [
+  // Horizontal variants
+  { file: 'securityblox-horizontal.svg', name: 'Horizontal', bg: 'light' },
+  { file: 'securityblox-horizontal-dark.svg', name: 'Horizontal Dark', bg: 'light' },
+  { file: 'securityblox-horizontal-navy.svg', name: 'Horizontal Navy', bg: 'light' },
+  { file: 'securityblox-horizontal-white.svg', name: 'Horizontal White', bg: 'dark' },
+  
+  // Stacked variants
+  { file: 'securityblox-stacked.svg', name: 'Stacked', bg: 'light' },
+  { file: 'securityblox-stacked-dark.svg', name: 'Stacked Dark', bg: 'light' },
+  { file: 'securityblox-stacked-navy.svg', name: 'Stacked Navy', bg: 'light' },
+  { file: 'securityblox-stacked-white.svg', name: 'Stacked White', bg: 'dark' },
+  { file: 'securityblox-stacked-nopill.svg', name: 'Stacked No Pill', bg: 'light' },
+  
+  // Icon variants
+  { file: 'securityblox-icon.svg', name: 'Icon', bg: 'light' },
+  { file: 'securityblox-icon-navy.svg', name: 'Icon Navy', bg: 'light' },
+  { file: 'securityblox-icon-white.svg', name: 'Icon White', bg: 'dark' },
+  { file: 'securityblox-appicon.svg', name: 'App Icon', bg: 'light' },
+  
+  // Wordmark variants
+  { file: 'securityblox-wordmark.svg', name: 'Wordmark', bg: 'light' },
+  { file: 'securityblox-wordmark-dark.svg', name: 'Wordmark Dark', bg: 'light' },
+  { file: 'securityblox-wordmark-white.svg', name: 'Wordmark White', bg: 'dark' },
+];
+
+export default function LogosPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white p-6 md:p-12">
-      <h1 className="text-2xl font-bold mb-2">Variation 4 - Font Styles for SB</h1>
-      <p className="text-zinc-500 mb-8 text-sm">Gradient Enhanced with different SB lettering</p>
-      
-      <div className="grid md:grid-cols-2 gap-6">
+    <div className="min-h-screen bg-zinc-100 py-12 px-6">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-3xl font-bold text-zinc-900 mb-2">Logo Variations</h1>
+        <p className="text-zinc-600 mb-8">Pick one for the site. Currently using <strong>Horizontal White</strong> for the dark background.</p>
         
-        {/* 4A: Bold rounded */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4A. Bold Rounded</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-black text-xl tracking-tighter" style={{fontFamily: 'system-ui'}}>SB</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {logos.map((logo, i) => (
+            <div 
+              key={i}
+              className={`rounded-2xl p-8 flex flex-col items-center justify-center min-h-[200px] border-2 border-transparent hover:border-blue-500 transition-all cursor-pointer ${
+                logo.bg === 'dark' ? 'bg-[#0a0a0f]' : 'bg-white'
+              }`}
+            >
+              <div className="flex-1 flex items-center justify-center w-full">
+                <Image 
+                  src={`/logos/${logo.file}`}
+                  alt={logo.name}
+                  width={280}
+                  height={120}
+                  className="max-h-24 w-auto object-contain"
+                />
               </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
+              <p className={`mt-4 text-sm font-medium ${logo.bg === 'dark' ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                {logo.name}
+              </p>
+              <p className={`text-xs ${logo.bg === 'dark' ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                {logo.file}
+              </p>
             </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
+          ))}
         </div>
-
-        {/* 4B: Thin elegant */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4B. Thin Elegant</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-extralight text-2xl tracking-tight">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
+        
+        <div className="mt-12 p-6 bg-white rounded-xl">
+          <h2 className="text-xl font-semibold text-zinc-900 mb-4">Recommendation</h2>
+          <p className="text-zinc-600">
+            For the dark site background, use <strong>Horizontal White</strong> in the nav/footer. 
+            For light sections or external use, <strong>Horizontal</strong> or <strong>Horizontal Navy</strong> work great.
+          </p>
         </div>
-
-        {/* 4C: Stacked letters */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4C. Stacked S/B</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex flex-col items-center justify-center leading-none">
-                <span className="text-white font-bold text-sm -mb-1">S</span>
-                <span className="text-white font-bold text-sm">B</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4D: Outlined SB */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4D. Outlined SB</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-transparent text-xl font-bold tracking-tighter" style={{WebkitTextStroke: '1.5px white'}}>SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4E: Italic stylized */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4E. Italic Style</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-xl italic tracking-tight">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4F: Monospace tech */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4F. Monospace Tech</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-mono font-bold text-lg">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4G: Connected letters */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4G. Connected Flow</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-xl tracking-[-0.15em]">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4H: Shield icon inside */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4H. With Shield Accent</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <div className="relative">
-                  <span className="text-white font-bold text-lg tracking-tighter">SB</span>
-                  <div className="absolute -top-1 -right-1 w-2 h-2 border border-white/60 rounded-full"></div>
-                </div>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4I: Gradient text */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4I. Gradient SB Text</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="font-bold text-xl tracking-tighter bg-gradient-to-b from-white to-[#5aa5dc] bg-clip-text text-transparent">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4J: Blocky letters */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4J. Blocky Bold</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-black text-xl tracking-tight" style={{fontStretch: 'expanded'}}>SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4K: Uppercase small caps feel */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4K. Condensed</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white font-semibold text-lg tracking-[0.2em]">SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
-        {/* 4L: Curly/script hint */}
-        <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
-          <p className="text-xs text-zinc-500 mb-4">4L. Script Accent</p>
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <div className="absolute top-1 left-2 w-12 h-12 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-              <div className="absolute -top-1 right-0 w-7 h-7 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-                <span className="text-white text-xl font-medium italic" style={{fontFamily: 'Georgia, serif'}}>SB</span>
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-              <div className="absolute top-2 right-2 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-            </div>
-            <span className="text-xl font-semibold tracking-wide">
-              <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-            </span>
-          </div>
-        </div>
-
       </div>
-      
-      <p className="mt-10 text-zinc-500 text-sm">Pick a letter (4A-4L) and I&apos;ll apply it to the site!</p>
     </div>
   );
 }
