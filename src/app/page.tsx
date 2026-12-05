@@ -31,7 +31,7 @@ export default function Home() {
           </div>
           <a 
             href="#contact" 
-            className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
+            className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors btn-glow"
           >
             Free Assessment
             <ChevronRight className="h-4 w-4" />
@@ -41,82 +41,91 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center gradient-bg grid-pattern pt-20">
-        <div className="mx-auto max-w-6xl px-6 py-24 text-center">
+      <section className="relative min-h-screen flex items-center justify-center gradient-bg grid-pattern pt-20 overflow-hidden">
+        {/* Animated background orbs */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float delay-300"></div>
+        
+        <div className="mx-auto max-w-6xl px-6 py-24 text-center relative z-10">
           {/* Credentials badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-            <span className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-1.5 text-sm text-green-400">
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-10 animate-fadeInUp">
+            <span className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-1.5 text-sm text-green-400 hover:bg-green-500/20 transition-colors">
               <CheckCircle className="h-4 w-4" />
               CMMC Registered
             </span>
-            <span className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-sm text-blue-400">
+            <span className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-sm text-blue-400 hover:bg-blue-500/20 transition-colors delay-100">
               <CheckCircle className="h-4 w-4" />
               ISO 27001 Lead Auditor
             </span>
-            <span className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-1.5 text-sm text-purple-400">
+            <span className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-1.5 text-sm text-purple-400 hover:bg-purple-500/20 transition-colors delay-200">
               <CheckCircle className="h-4 w-4" />
               CISSP Certified
             </span>
           </div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 animate-fadeInUp delay-100">
             Security Engineering,
             <br />
-            <span className="text-zinc-500">Not Security Theater.</span>
+            <span className="gradient-text">Not Security Theater.</span>
           </h1>
           
-          <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 mb-10 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 mb-10 leading-relaxed animate-fadeInUp delay-200">
             We help cloud-first and regulated teams harden identity, reduce risk, 
             and achieve compliance — without slowing delivery.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fadeInUp delay-300">
             <a 
               href="#contact" 
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-lg transition-all hover:scale-[1.02]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-lg transition-all hover:scale-[1.02] btn-glow animate-pulseGlow"
             >
               Get Your Free Assessment
               <ArrowRight className="h-5 w-5" />
             </a>
             <a 
               href="#services" 
-              className="w-full sm:w-auto flex items-center justify-center gap-2 border border-zinc-700 hover:border-zinc-600 text-zinc-300 font-medium px-8 py-4 rounded-lg transition-colors"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-medium px-8 py-4 rounded-lg transition-all hover:bg-zinc-800/50"
             >
               View Services
             </a>
+          </div>
+
+          {/* Scroll indicator */}
+          <div className="animate-bounce mt-8">
+            <ChevronRight className="h-6 w-6 text-zinc-600 rotate-90 mx-auto" />
           </div>
         </div>
       </section>
 
       {/* Trust Bar */}
-      <section className="py-12 border-t border-b border-zinc-800/50 bg-zinc-900/30">
+      <section className="py-16 border-t border-b border-zinc-800/50 bg-zinc-900/30">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-center text-sm text-zinc-500 mb-8">Trusted by security-conscious organizations</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-zinc-600">
-            <div className="flex items-center gap-2">
-              <Building2 className="h-5 w-5" />
-              <span className="text-sm font-medium">Government Contractors</span>
+          <p className="text-center text-sm text-zinc-500 mb-10 uppercase tracking-widest">Trusted by security-conscious organizations</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-8 text-zinc-500">
+            <div className="flex items-center gap-3 hover:text-zinc-300 transition-colors group">
+              <Building2 className="h-6 w-6 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">Government Contractors</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Shield className="h-5 w-5" />
-              <span className="text-sm font-medium">Healthcare Organizations</span>
+            <div className="flex items-center gap-3 hover:text-zinc-300 transition-colors group">
+              <Shield className="h-6 w-6 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">Healthcare Organizations</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Cloud className="h-5 w-5" />
-              <span className="text-sm font-medium">SaaS Companies</span>
+            <div className="flex items-center gap-3 hover:text-zinc-300 transition-colors group">
+              <Cloud className="h-6 w-6 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">SaaS Companies</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Lock className="h-5 w-5" />
-              <span className="text-sm font-medium">Financial Services</span>
+            <div className="flex items-center gap-3 hover:text-zinc-300 transition-colors group">
+              <Lock className="h-6 w-6 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">Financial Services</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Value Props */}
-      <section className="py-24">
+      <section id="about" className="py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-20">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
               Why SecurityBlox?
             </h2>
@@ -126,31 +135,31 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Zap className="h-8 w-8 text-blue-500" />
+            <div className="text-center p-8 rounded-2xl hover-lift bg-pulse">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
+                <Zap className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Immediate Impact</h3>
+              <h3 className="text-xl font-semibold mb-4">Immediate Impact</h3>
               <p className="text-zinc-400 leading-relaxed">
                 Hit the ground running with experienced professionals who understand security challenges across industries. No ramp-up time needed.
               </p>
             </div>
 
-            <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Award className="h-8 w-8 text-blue-500" />
+            <div className="text-center p-8 rounded-2xl hover-lift bg-pulse">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
+                <Award className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Compliance Ready</h3>
+              <h3 className="text-xl font-semibold mb-4">Compliance Ready</h3>
               <p className="text-zinc-400 leading-relaxed">
                 SOC 2, CMMC, ISO 27001, HIPAA, FedRAMP — we&apos;ve been through the audits and know exactly what it takes to pass.
               </p>
             </div>
 
-            <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Users className="h-8 w-8 text-blue-500" />
+            <div className="text-center p-8 rounded-2xl hover-lift bg-pulse">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
+                <Users className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Vendor Neutral</h3>
+              <h3 className="text-xl font-semibold mb-4">Vendor Neutral</h3>
               <p className="text-zinc-400 leading-relaxed">
                 We recommend what&apos;s right for you, not what pays us the highest commission. Unbiased guidance, always.
               </p>
@@ -160,33 +169,33 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 border-t border-b border-zinc-800/50 bg-zinc-900/30">
+      <section className="py-20 border-t border-b border-zinc-800/50 bg-zinc-900/30">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">15+</div>
-              <div className="text-sm text-zinc-500">Years Experience</div>
+            <div className="group">
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">15+</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Years Experience</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">100%</div>
-              <div className="text-sm text-zinc-500">Audit Pass Rate</div>
+            <div className="group">
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">100%</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Audit Pass Rate</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">50+</div>
-              <div className="text-sm text-zinc-500">Clients Served</div>
+            <div className="group">
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">50+</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Clients Served</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">24hr</div>
-              <div className="text-sm text-zinc-500">Response Time</div>
+            <div className="group">
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">24hr</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Response Time</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-24">
+      <section id="services" className="py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-20">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
               Comprehensive Services
             </h2>
@@ -197,15 +206,15 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Service 1: Security Strategy */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <Shield className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <Shield className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Security Strategy & Governance</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Develop and implement comprehensive security strategies aligned with your business objectives.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   Security roadmap development
@@ -226,15 +235,15 @@ export default function Home() {
             </div>
 
             {/* Service 2: Compliance */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <FileCheck className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <FileCheck className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Compliance & Risk Management</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Navigate complex compliance requirements and manage organizational risk effectively.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   ISO 27001/27701 compliance
@@ -255,15 +264,15 @@ export default function Home() {
             </div>
 
             {/* Service 3: Vulnerability Management */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <Search className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <Search className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Vulnerability Management</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Proactive identification and remediation of security vulnerabilities across your infrastructure.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   Continuous vulnerability scanning
@@ -284,15 +293,15 @@ export default function Home() {
             </div>
 
             {/* Service 4: Incident Response */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <AlertTriangle className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <AlertTriangle className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Incident Response Planning</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Prepare for and respond to security incidents with confidence and minimal business impact.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   IR plan development
@@ -313,15 +322,15 @@ export default function Home() {
             </div>
 
             {/* Service 5: Cloud Security */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <Cloud className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <Cloud className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Cloud Security</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Secure your cloud infrastructure across AWS, Azure, Oracle and GCP environments.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   Cloud security architecture
@@ -342,15 +351,15 @@ export default function Home() {
             </div>
 
             {/* Service 6: Security Awareness */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-zinc-700 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <Users className="h-6 w-6 text-blue-500" />
+            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                <Users className="h-7 w-7 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Security Awareness Training</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Build a security-conscious culture through comprehensive training programs.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-500">
+              <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
                   Custom training programs
@@ -374,8 +383,9 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 border-t border-zinc-800/50 bg-gradient-to-b from-zinc-900/50 to-transparent">
-        <div className="mx-auto max-w-4xl px-6 text-center">
+      <section className="py-28 border-t border-zinc-800/50 bg-gradient-to-b from-zinc-900/50 to-transparent relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(59,130,246,0.15),_transparent_70%)]"></div>
+        <div className="mx-auto max-w-4xl px-6 text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
             Ready to strengthen your security posture?
           </h2>
@@ -385,7 +395,7 @@ export default function Home() {
           </p>
           <a 
             href="#contact" 
-            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-10 py-4 rounded-lg transition-all hover:scale-[1.02] text-lg"
+            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-10 py-4 rounded-lg transition-all hover:scale-[1.02] text-lg btn-glow"
           >
             Schedule Your Free Assessment
             <ArrowRight className="h-5 w-5" />
@@ -394,7 +404,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 border-t border-zinc-800/50">
+      <section id="contact" className="py-28 border-t border-zinc-800/50">
         <div className="mx-auto max-w-2xl px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
@@ -413,7 +423,7 @@ export default function Home() {
                   type="text" 
                   id="name" 
                   name="name"
-                  className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-3.5 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                   placeholder="John Smith"
                 />
               </div>
@@ -423,7 +433,7 @@ export default function Home() {
                   type="email" 
                   id="email" 
                   name="email"
-                  className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-3.5 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                   placeholder="john@company.com"
                 />
               </div>
@@ -434,7 +444,7 @@ export default function Home() {
                 type="text" 
                 id="company" 
                 name="company"
-                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-3.5 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                 placeholder="Acme Corp"
               />
             </div>
@@ -444,13 +454,13 @@ export default function Home() {
                 id="message" 
                 name="message"
                 rows={4}
-                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                className="w-full px-4 py-3.5 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
                 placeholder="Tell us about your security challenges..."
               />
             </div>
             <button 
               type="submit"
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-lg transition-all hover:scale-[1.01]"
+              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-xl transition-all hover:scale-[1.01] btn-glow"
             >
               Submit Request
               <ArrowRight className="h-5 w-5" />
