@@ -1,0 +1,848 @@
+'use client';
+
+import Image from 'next/image';
+import { useState, useMemo } from 'react';
+import { 
+  ChevronRight, 
+  ChevronLeft,
+  Shield, 
+  Target,
+  Search,
+  Lock,
+  Eye,
+  Zap,
+  CheckCircle,
+  AlertTriangle,
+  TrendingUp,
+  Mail,
+  BarChart3,
+  ArrowRight,
+  Download
+} from 'lucide-react';
+import MobileNav from '../components/MobileNav';
+
+function Logo() {
+  return (
+    <Image src="/logo.svg" alt="SecurityBlox" width={176} height={44} className="h-11 w-auto" priority />
+  );
+}
+
+// Assessment data structure
+const assessmentFunctions = [
+  {
+    id: 'govern',
+    name: 'Govern',
+    icon: Target,
+    color: 'from-blue-600 to-blue-700',
+    bgColor: 'bg-blue-500/10',
+    textColor: 'text-blue-400',
+    description: 'Establish and maintain security governance, policies, and oversight',
+    topics: [
+      { id: 'security-governance', name: 'Security Governance', description: 'Security leadership, policies, and organizational structure' },
+      { id: 'data-governance', name: 'Data Governance', description: 'Data classification, ownership, and lifecycle management' },
+      { id: 'standards-privacy', name: 'Standards & Privacy', description: 'Compliance with regulations and privacy requirements' },
+      { id: 'security-budget', name: 'Security Budget', description: 'Security investment planning and resource allocation' },
+    ]
+  },
+  {
+    id: 'identify',
+    name: 'Identify',
+    icon: Search,
+    color: 'from-indigo-600 to-indigo-700',
+    bgColor: 'bg-indigo-500/10',
+    textColor: 'text-indigo-400',
+    description: 'Understand your environment, assets, and risk landscape',
+    topics: [
+      { id: 'asset-management', name: 'Asset Management', description: 'Hardware, software, and data asset inventory' },
+      { id: 'risk-threats', name: 'Risk & Threats', description: 'Risk assessment and threat modeling processes' },
+      { id: 'threat-intelligence', name: 'Threat Intelligence', description: 'External threat monitoring and intelligence feeds' },
+      { id: 'third-party-risk', name: 'Third Party Risk', description: 'Vendor and supply chain risk management' },
+    ]
+  },
+  {
+    id: 'protect',
+    name: 'Protect',
+    icon: Lock,
+    color: 'from-violet-600 to-violet-700',
+    bgColor: 'bg-violet-500/10',
+    textColor: 'text-violet-400',
+    description: 'Implement safeguards to protect critical systems and data',
+    topics: [
+      { id: 'endpoint-mdm', name: 'Endpoint & MDM', description: 'Endpoint protection and mobile device management' },
+      { id: 'network-security', name: 'Network Security', description: 'Firewalls, segmentation, and network controls' },
+      { id: 'vulnerability-management', name: 'Vulnerability Management', description: 'Scanning, patching, and remediation processes' },
+      { id: 'identity-access', name: 'Identity & Access', description: 'Identity management, authentication, and authorization' },
+      { id: 'cloud-security', name: 'Cloud Security', description: 'Cloud configuration and security controls' },
+      { id: 'secure-development', name: 'Secure Development', description: 'Secure SDLC and application security' },
+      { id: 'security-awareness', name: 'Security Awareness', description: 'Employee training and security culture' },
+      { id: 'dlp', name: 'Data Loss Protection', description: 'DLP controls and data exfiltration prevention' },
+      { id: 'encryption', name: 'Encryption', description: 'Data encryption at rest and in transit' },
+      { id: 'physical-security', name: 'Physical Security', description: 'Physical access controls and facility security' },
+      { id: 'mobile-security', name: 'Mobile Security', description: 'Mobile application and device security' },
+      { id: 'hardening', name: 'Hardening', description: 'System and configuration hardening' },
+      { id: 'saas-security', name: 'SaaS Security', description: 'SaaS application security and governance' },
+      { id: 'iot-ot', name: 'IoT/OT', description: 'IoT and operational technology security' },
+      { id: 'ai-security', name: 'AI Security', description: 'AI/ML security and governance' },
+      { id: 'brand-protection', name: 'Brand Protection', description: 'Brand monitoring and anti-fraud measures' },
+    ]
+  },
+  {
+    id: 'detect',
+    name: 'Detect',
+    icon: Eye,
+    color: 'from-purple-600 to-purple-700',
+    bgColor: 'bg-purple-500/10',
+    textColor: 'text-purple-400',
+    description: 'Detect threats and anomalies through monitoring and analysis',
+    topics: [
+      { id: 'security-logging', name: 'Security Logging', description: 'Log collection, retention, and analysis' },
+      { id: 'security-monitoring', name: 'Security Monitoring', description: 'SIEM, alerting, and threat detection' },
+    ]
+  },
+  {
+    id: 'respond',
+    name: 'Respond & Recover',
+    icon: Zap,
+    color: 'from-fuchsia-600 to-fuchsia-700',
+    bgColor: 'bg-fuchsia-500/10',
+    textColor: 'text-fuchsia-400',
+    description: 'Respond to incidents and recover from disruptions',
+    topics: [
+      { id: 'security-operations', name: 'Security Operations', description: 'SOC capabilities and security operations' },
+      { id: 'incident-management', name: 'Incident Management', description: 'Incident response planning and execution' },
+      { id: 'bcm-dr', name: 'BCM & Disaster Recovery', description: 'Business continuity and disaster recovery' },
+    ]
+  }
+];
+
+const maturityLevels = [
+  { level: 1, name: 'Initial', description: 'Ad-hoc, reactive, limited documentation', color: 'bg-red-500' },
+  { level: 2, name: 'Developing', description: 'Some processes defined, inconsistently applied', color: 'bg-orange-500' },
+  { level: 3, name: 'Defined', description: 'Documented, standardized, consistently applied', color: 'bg-yellow-500' },
+  { level: 4, name: 'Managed', description: 'Measured, monitored, regularly reviewed', color: 'bg-lime-500' },
+  { level: 5, name: 'Optimized', description: 'Continuously improved, industry-leading', color: 'bg-green-500' },
+];
+
+type Ratings = { [key: string]: number };
+
+type AssessmentState = 'intro' | 'assessment' | 'email' | 'results';
+
+export default function AssessmentPage() {
+  const [state, setState] = useState<AssessmentState>('intro');
+  const [currentFunctionIndex, setCurrentFunctionIndex] = useState(0);
+  const [currentTopicIndex, setCurrentTopicIndex] = useState(0);
+  const [ratings, setRatings] = useState<Ratings>({});
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  // Calculate totals
+  const totalTopics = useMemo(() => 
+    assessmentFunctions.reduce((acc, fn) => acc + fn.topics.length, 0), 
+    []
+  );
+
+  const completedTopics = useMemo(() => 
+    Object.keys(ratings).length, 
+    [ratings]
+  );
+
+  // Get current position info
+  const currentFunction = assessmentFunctions[currentFunctionIndex];
+  const currentTopic = currentFunction?.topics[currentTopicIndex];
+
+  // Calculate overall progress
+  const getOverallTopicIndex = () => {
+    let count = 0;
+    for (let i = 0; i < currentFunctionIndex; i++) {
+      count += assessmentFunctions[i].topics.length;
+    }
+    return count + currentTopicIndex;
+  };
+
+  // Navigate to next topic
+  const goNext = () => {
+    if (currentTopicIndex < currentFunction.topics.length - 1) {
+      setCurrentTopicIndex(currentTopicIndex + 1);
+    } else if (currentFunctionIndex < assessmentFunctions.length - 1) {
+      setCurrentFunctionIndex(currentFunctionIndex + 1);
+      setCurrentTopicIndex(0);
+    } else {
+      // Assessment complete, go to email capture
+      setState('email');
+    }
+  };
+
+  // Navigate to previous topic
+  const goPrev = () => {
+    if (currentTopicIndex > 0) {
+      setCurrentTopicIndex(currentTopicIndex - 1);
+    } else if (currentFunctionIndex > 0) {
+      setCurrentFunctionIndex(currentFunctionIndex - 1);
+      setCurrentTopicIndex(assessmentFunctions[currentFunctionIndex - 1].topics.length - 1);
+    }
+  };
+
+  // Handle rating selection
+  const handleRating = (topicId: string, level: number) => {
+    setRatings(prev => ({ ...prev, [topicId]: level }));
+  };
+
+  // Validate and submit email
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setEmailError('Please enter a valid email address');
+      return;
+    }
+    setEmailError('');
+    setState('results');
+  };
+
+  // Calculate results
+  const calculateResults = () => {
+    const functionScores = assessmentFunctions.map(fn => {
+      const fnRatings = fn.topics.map(t => ratings[t.id] || 0).filter(r => r > 0);
+      const avg = fnRatings.length > 0 
+        ? fnRatings.reduce((a, b) => a + b, 0) / fnRatings.length 
+        : 0;
+      return { ...fn, score: avg, ratings: fnRatings };
+    });
+
+    const allRatings = Object.values(ratings);
+    const overallScore = allRatings.length > 0 
+      ? allRatings.reduce((a, b) => a + b, 0) / allRatings.length 
+      : 0;
+
+    const gaps = assessmentFunctions.flatMap(fn => 
+      fn.topics
+        .filter(t => (ratings[t.id] || 0) < 3)
+        .map(t => ({ ...t, rating: ratings[t.id] || 0, function: fn.name }))
+    ).sort((a, b) => a.rating - b.rating);
+
+    return { functionScores, overallScore, gaps };
+  };
+
+  // Get maturity label
+  const getMaturityLabel = (score: number) => {
+    if (score >= 4.5) return 'Optimized';
+    if (score >= 3.5) return 'Managed';
+    if (score >= 2.5) return 'Defined';
+    if (score >= 1.5) return 'Developing';
+    return 'Initial';
+  };
+
+  const getMaturityColor = (score: number) => {
+    if (score >= 4.5) return 'text-green-400';
+    if (score >= 3.5) return 'text-lime-400';
+    if (score >= 2.5) return 'text-yellow-400';
+    if (score >= 1.5) return 'text-orange-400';
+    return 'text-red-400';
+  };
+
+  // Render intro screen
+  const renderIntro = () => (
+    <section className="pt-32 pb-20 px-6">
+      <div className="mx-auto max-w-4xl text-center">
+        <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-sm text-blue-400 mb-6">
+          <Shield className="h-4 w-4" />
+          Free Assessment
+        </div>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6">
+          Security Program <span className="text-blue-500">Assessment</span>
+        </h1>
+        <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-8">
+          Evaluate your security maturity across 30 topics in 5-10 minutes. 
+          Get a personalized gap report with actionable recommendations.
+        </p>
+
+        {/* What you'll get */}
+        <div className="grid sm:grid-cols-3 gap-6 mb-12 text-left">
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+            <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+              <BarChart3 className="h-6 w-6 text-blue-500" />
+            </div>
+            <h3 className="font-semibold mb-2">Maturity Score</h3>
+            <p className="text-sm text-zinc-400">Overall score and function-by-function breakdown</p>
+          </div>
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+            <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+              <AlertTriangle className="h-6 w-6 text-blue-500" />
+            </div>
+            <h3 className="font-semibold mb-2">Gap Analysis</h3>
+            <p className="text-sm text-zinc-400">Identify your top security gaps and priorities</p>
+          </div>
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+            <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+              <TrendingUp className="h-6 w-6 text-blue-500" />
+            </div>
+            <h3 className="font-semibold mb-2">Recommendations</h3>
+            <p className="text-sm text-zinc-400">Actionable next steps tailored to your results</p>
+          </div>
+        </div>
+
+        {/* Assessment overview */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8 text-left">
+          <h3 className="text-lg font-semibold mb-4">What we'll assess:</h3>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {assessmentFunctions.map(fn => {
+              const Icon = fn.icon;
+              return (
+                <div key={fn.id} className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${fn.color} flex items-center justify-center`}>
+                    <Icon className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="font-medium">{fn.name}</div>
+                    <div className="text-sm text-zinc-500">{fn.topics.length} topics</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <button
+          onClick={() => setState('assessment')}
+          className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-lg transition-all hover:scale-[1.02] text-lg"
+        >
+          Start Assessment
+          <ArrowRight className="h-5 w-5" />
+        </button>
+        <p className="text-sm text-zinc-500 mt-4">Takes 5-10 minutes • No signup required to start</p>
+      </div>
+    </section>
+  );
+
+  // Render assessment screen
+  const renderAssessment = () => {
+    const Icon = currentFunction.icon;
+    const progress = ((getOverallTopicIndex() + 1) / totalTopics) * 100;
+    const currentRating = ratings[currentTopic.id] || 0;
+
+    return (
+      <section className="pt-24 pb-20 px-6">
+        <div className="mx-auto max-w-4xl">
+          {/* Progress bar */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between text-sm text-zinc-400 mb-2">
+              <span>{currentFunction.name}</span>
+              <span>{getOverallTopicIndex() + 1} of {totalTopics}</span>
+            </div>
+            <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-blue-600 to-blue-500 transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Function pills */}
+          <div className="flex gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+            {assessmentFunctions.map((fn, i) => {
+              const FnIcon = fn.icon;
+              const fnCompleted = fn.topics.every(t => ratings[t.id]);
+              const fnCurrent = i === currentFunctionIndex;
+              return (
+                <button
+                  key={fn.id}
+                  onClick={() => {
+                    setCurrentFunctionIndex(i);
+                    setCurrentTopicIndex(0);
+                  }}
+                  className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    fnCurrent 
+                      ? `bg-gradient-to-r ${fn.color} text-white` 
+                      : fnCompleted 
+                        ? 'bg-zinc-800 text-green-400'
+                        : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800'
+                  }`}
+                >
+                  {fnCompleted ? <CheckCircle className="h-4 w-4" /> : <FnIcon className="h-4 w-4" />}
+                  {fn.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Topic card */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8">
+            {/* Topic header */}
+            <div className="flex items-start gap-4 mb-8">
+              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${currentFunction.color} flex items-center justify-center flex-shrink-0`}>
+                <Icon className="h-7 w-7 text-white" />
+              </div>
+              <div>
+                <div className={`text-sm ${currentFunction.textColor} font-medium mb-1`}>
+                  {currentFunction.name} • Topic {currentTopicIndex + 1} of {currentFunction.topics.length}
+                </div>
+                <h2 className="text-2xl font-bold mb-2">{currentTopic.name}</h2>
+                <p className="text-zinc-400">{currentTopic.description}</p>
+              </div>
+            </div>
+
+            {/* Rating question */}
+            <div className="mb-8">
+              <h3 className="text-lg font-medium mb-4">
+                How would you rate your organization's maturity in this area?
+              </h3>
+
+              {/* Rating options */}
+              <div className="space-y-3">
+                {maturityLevels.map(level => (
+                  <button
+                    key={level.level}
+                    onClick={() => handleRating(currentTopic.id, level.level)}
+                    className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all ${
+                      currentRating === level.level
+                        ? 'border-blue-500 bg-blue-500/10'
+                        : 'border-zinc-700 bg-zinc-800/50 hover:border-zinc-600'
+                    }`}
+                  >
+                    <div className={`w-10 h-10 rounded-lg ${level.color} flex items-center justify-center font-bold text-white`}>
+                      {level.level}
+                    </div>
+                    <div className="text-left flex-1">
+                      <div className="font-medium">{level.name}</div>
+                      <div className="text-sm text-zinc-400">{level.description}</div>
+                    </div>
+                    {currentRating === level.level && (
+                      <CheckCircle className="h-6 w-6 text-blue-500" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <div className="flex items-center justify-between pt-6 border-t border-zinc-700">
+              <button
+                onClick={goPrev}
+                disabled={currentFunctionIndex === 0 && currentTopicIndex === 0}
+                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="h-5 w-5" />
+                Previous
+              </button>
+
+              <div className="text-sm text-zinc-500">
+                {completedTopics} of {totalTopics} rated
+              </div>
+
+              <button
+                onClick={goNext}
+                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-lg transition-colors"
+              >
+                {getOverallTopicIndex() === totalTopics - 1 ? 'Finish' : 'Next'}
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Skip to results (if enough completed) */}
+          {completedTopics >= 10 && (
+            <div className="text-center mt-6">
+              <button
+                onClick={() => setState('email')}
+                className="text-sm text-zinc-400 hover:text-blue-400 transition-colors"
+              >
+                Skip to results ({completedTopics} topics rated)
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  };
+
+  // Render email capture screen
+  const renderEmailCapture = () => (
+    <section className="pt-32 pb-20 px-6">
+      <div className="mx-auto max-w-xl text-center">
+        <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <Mail className="h-10 w-10 text-white" />
+        </div>
+        <h2 className="text-3xl font-bold mb-4">Almost there!</h2>
+        <p className="text-lg text-zinc-400 mb-8">
+          Enter your email to receive your personalized security maturity report.
+        </p>
+
+        <form onSubmit={handleEmailSubmit} className="space-y-4">
+          <div>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Work email address"
+              className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+              required
+            />
+            {emailError && (
+              <p className="text-red-400 text-sm mt-2">{emailError}</p>
+            )}
+          </div>
+          <div>
+            <input
+              type="text"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Company name (optional)"
+              className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition-all hover:scale-[1.02]"
+          >
+            View My Results
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </form>
+
+        <p className="text-sm text-zinc-500 mt-6">
+          We'll send you a copy of your report. No spam, unsubscribe anytime.
+        </p>
+      </div>
+    </section>
+  );
+
+  // Render results screen
+  const renderResults = () => {
+    const { functionScores, overallScore, gaps } = calculateResults();
+    const topGaps = gaps.slice(0, 5);
+    const maxScore = 5;
+
+    return (
+      <section className="pt-28 pb-20 px-6">
+        <div className="mx-auto max-w-5xl">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-1.5 text-sm text-green-400 mb-6">
+              <CheckCircle className="h-4 w-4" />
+              Assessment Complete
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
+              Your Security Maturity <span className="text-blue-500">Report</span>
+            </h1>
+            <p className="text-xl text-zinc-400">
+              Based on your assessment of {completedTopics} security topics
+            </p>
+          </div>
+
+          {/* Overall Score Card */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              {/* Score circle */}
+              <div className="text-center">
+                <div className="relative w-48 h-48 mx-auto">
+                  <svg className="w-full h-full transform -rotate-90">
+                    <circle
+                      cx="96"
+                      cy="96"
+                      r="88"
+                      fill="none"
+                      stroke="rgb(39, 39, 42)"
+                      strokeWidth="12"
+                    />
+                    <circle
+                      cx="96"
+                      cy="96"
+                      r="88"
+                      fill="none"
+                      stroke="url(#scoreGradient)"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                      strokeDasharray={`${(overallScore / maxScore) * 553} 553`}
+                      className="transition-all duration-1000"
+                    />
+                    <defs>
+                      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#3b82f6" />
+                        <stop offset="100%" stopColor="#8b5cf6" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-5xl font-bold">{overallScore.toFixed(1)}</span>
+                    <span className="text-zinc-400">out of 5</span>
+                  </div>
+                </div>
+                <div className={`text-xl font-semibold mt-4 ${getMaturityColor(overallScore)}`}>
+                  {getMaturityLabel(overallScore)} Maturity
+                </div>
+              </div>
+
+              {/* Score breakdown */}
+              <div>
+                <h3 className="text-lg font-semibold mb-4">Maturity by Function</h3>
+                <div className="space-y-4">
+                  {functionScores.map(fn => {
+                    const Icon = fn.icon;
+                    return (
+                      <div key={fn.id}>
+                        <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center gap-2">
+                            <Icon className={`h-4 w-4 ${fn.textColor}`} />
+                            <span className="text-sm font-medium">{fn.name}</span>
+                          </div>
+                          <span className={`text-sm font-medium ${getMaturityColor(fn.score)}`}>
+                            {fn.score.toFixed(1)}
+                          </span>
+                        </div>
+                        <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                          <div 
+                            className={`h-full bg-gradient-to-r ${fn.color} transition-all duration-1000`}
+                            style={{ width: `${(fn.score / maxScore) * 100}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Radar Chart */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+            <h3 className="text-lg font-semibold mb-6 text-center">Function Radar</h3>
+            <div className="flex justify-center">
+              <RadarChart scores={functionScores} />
+            </div>
+          </div>
+
+          {/* Top Gaps */}
+          {topGaps.length > 0 && (
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+              <div className="flex items-center gap-3 mb-6">
+                <AlertTriangle className="h-6 w-6 text-orange-500" />
+                <h3 className="text-lg font-semibold">Top Gaps to Address</h3>
+              </div>
+              <div className="space-y-3">
+                {topGaps.map((gap, i) => (
+                  <div key={gap.id} className="flex items-center gap-4 p-4 bg-zinc-800/50 rounded-xl">
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white ${
+                      gap.rating === 0 ? 'bg-zinc-600' : gap.rating === 1 ? 'bg-red-500' : 'bg-orange-500'
+                    }`}>
+                      {gap.rating || '-'}
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">{gap.name}</div>
+                      <div className="text-sm text-zinc-400">{gap.function}</div>
+                    </div>
+                    <div className={`text-sm font-medium ${
+                      gap.rating === 0 ? 'text-zinc-400' : gap.rating === 1 ? 'text-red-400' : 'text-orange-400'
+                    }`}>
+                      {gap.rating === 0 ? 'Not rated' : maturityLevels[gap.rating - 1].name}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Recommendations */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+            <div className="flex items-center gap-3 mb-6">
+              <TrendingUp className="h-6 w-6 text-blue-500" />
+              <h3 className="text-lg font-semibold">Recommended Next Steps</h3>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {overallScore < 2.5 && (
+                <div className="p-4 border border-zinc-700 rounded-xl">
+                  <h4 className="font-medium mb-2">1. Establish Foundations</h4>
+                  <p className="text-sm text-zinc-400">Focus on documenting policies and implementing basic controls in your lowest-scoring areas.</p>
+                </div>
+              )}
+              {topGaps.length > 0 && (
+                <div className="p-4 border border-zinc-700 rounded-xl">
+                  <h4 className="font-medium mb-2">{overallScore < 2.5 ? '2' : '1'}. Address Critical Gaps</h4>
+                  <p className="text-sm text-zinc-400">Prioritize {topGaps[0]?.name} and {topGaps[1]?.name} as your top improvement areas.</p>
+                </div>
+              )}
+              <div className="p-4 border border-zinc-700 rounded-xl">
+                <h4 className="font-medium mb-2">{overallScore < 2.5 && topGaps.length > 0 ? '3' : topGaps.length > 0 ? '2' : '1'}. Build a Roadmap</h4>
+                <p className="text-sm text-zinc-400">Create a 12-month security improvement plan with clear milestones and ownership.</p>
+              </div>
+              <div className="p-4 border border-zinc-700 rounded-xl">
+                <h4 className="font-medium mb-2">{overallScore < 2.5 && topGaps.length > 0 ? '4' : topGaps.length > 0 ? '3' : '2'}. Measure Progress</h4>
+                <p className="text-sm text-zinc-400">Implement KPIs for each security function and track improvement over time.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 rounded-2xl p-8 text-center">
+            <h3 className="text-2xl font-bold mb-4">Want Help Improving Your Score?</h3>
+            <p className="text-zinc-400 mb-6 max-w-2xl mx-auto">
+              SecurityBlox can help you build and execute a roadmap to close these gaps. 
+              Get a free consultation to discuss your results.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="/#contact"
+                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg transition-all hover:scale-[1.02]"
+              >
+                Schedule a Consultation
+                <ArrowRight className="h-5 w-5" />
+              </a>
+              <button
+                onClick={() => window.print()}
+                className="inline-flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-8 py-3 rounded-lg transition-colors"
+              >
+                <Download className="h-5 w-5" />
+                Download Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0f] text-zinc-100">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-[#0a0a0f]/80 backdrop-blur-xl">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <a href="/"><Logo /></a>
+          <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+            <a href="/#services" className="hover:text-white transition-colors">Services</a>
+            <a href="/methodology" className="hover:text-white transition-colors">Methodology</a>
+            <a href="/maturity-model" className="hover:text-white transition-colors">Framework</a>
+            <a href="/assessment" className="text-white">Assessment</a>
+            <a href="/#contact" className="hover:text-white transition-colors">Contact</a>
+          </div>
+          <a href="/#contact" className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">
+            Free Consultation
+            <ChevronRight className="h-4 w-4" />
+          </a>
+          <MobileNav />
+        </div>
+      </nav>
+
+      {/* Main content */}
+      {state === 'intro' && renderIntro()}
+      {state === 'assessment' && renderAssessment()}
+      {state === 'email' && renderEmailCapture()}
+      {state === 'results' && renderResults()}
+
+      {/* Footer */}
+      <footer className="py-12 border-t border-zinc-800/50">
+        <div className="mx-auto max-w-6xl px-6 text-center text-sm text-zinc-500">
+          © 2026 SecurityBlox LLC. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+// Radar Chart Component
+function RadarChart({ scores }: { scores: { name: string; score: number; color: string }[] }) {
+  const size = 300;
+  const center = size / 2;
+  const radius = 120;
+  const levels = 5;
+
+  // Calculate points for each function
+  const getPoint = (index: number, value: number) => {
+    const angle = (Math.PI * 2 * index) / scores.length - Math.PI / 2;
+    const r = (value / 5) * radius;
+    return {
+      x: center + r * Math.cos(angle),
+      y: center + r * Math.sin(angle),
+    };
+  };
+
+  // Create polygon points string
+  const polygonPoints = scores
+    .map((s, i) => {
+      const point = getPoint(i, s.score);
+      return `${point.x},${point.y}`;
+    })
+    .join(' ');
+
+  return (
+    <svg width={size} height={size} className="overflow-visible">
+      {/* Background rings */}
+      {Array.from({ length: levels }).map((_, i) => {
+        const r = ((i + 1) / levels) * radius;
+        const points = scores
+          .map((_, j) => {
+            const angle = (Math.PI * 2 * j) / scores.length - Math.PI / 2;
+            return `${center + r * Math.cos(angle)},${center + r * Math.sin(angle)}`;
+          })
+          .join(' ');
+        return (
+          <polygon
+            key={i}
+            points={points}
+            fill="none"
+            stroke="rgb(63, 63, 70)"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Axis lines */}
+      {scores.map((_, i) => {
+        const angle = (Math.PI * 2 * i) / scores.length - Math.PI / 2;
+        return (
+          <line
+            key={i}
+            x1={center}
+            y1={center}
+            x2={center + radius * Math.cos(angle)}
+            y2={center + radius * Math.sin(angle)}
+            stroke="rgb(63, 63, 70)"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Data polygon */}
+      <polygon
+        points={polygonPoints}
+        fill="rgba(59, 130, 246, 0.2)"
+        stroke="rgb(59, 130, 246)"
+        strokeWidth="2"
+      />
+
+      {/* Data points */}
+      {scores.map((s, i) => {
+        const point = getPoint(i, s.score);
+        return (
+          <circle
+            key={i}
+            cx={point.x}
+            cy={point.y}
+            r="6"
+            fill="rgb(59, 130, 246)"
+            stroke="white"
+            strokeWidth="2"
+          />
+        );
+      })}
+
+      {/* Labels */}
+      {scores.map((s, i) => {
+        const angle = (Math.PI * 2 * i) / scores.length - Math.PI / 2;
+        const labelRadius = radius + 30;
+        const x = center + labelRadius * Math.cos(angle);
+        const y = center + labelRadius * Math.sin(angle);
+        return (
+          <text
+            key={i}
+            x={x}
+            y={y}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            className="fill-zinc-400 text-xs font-medium"
+          >
+            {s.name}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}

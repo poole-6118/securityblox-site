@@ -22,32 +22,46 @@ export default function MobileNav() {
         <div className="absolute top-full left-0 right-0 bg-[#0a0a0f]/95 backdrop-blur-xl border-b border-zinc-800">
           <div className="flex flex-col p-6 space-y-4">
             <a 
-              href="#services" 
+              href="/#services" 
               onClick={() => setIsOpen(false)}
               className="text-lg text-zinc-300 hover:text-white transition-colors"
             >
               Services
             </a>
             <a 
-              href="#about" 
+              href="/methodology" 
               onClick={() => setIsOpen(false)}
               className="text-lg text-zinc-300 hover:text-white transition-colors"
             >
-              About
+              Methodology
             </a>
             <a 
-              href="#contact" 
+              href="/maturity-model" 
+              onClick={() => setIsOpen(false)}
+              className="text-lg text-zinc-300 hover:text-white transition-colors"
+            >
+              Framework
+            </a>
+            <a 
+              href="/assessment" 
+              onClick={() => setIsOpen(false)}
+              className="text-lg text-zinc-300 hover:text-white transition-colors"
+            >
+              Assessment
+            </a>
+            <a 
+              href="/#contact" 
               onClick={() => setIsOpen(false)}
               className="text-lg text-zinc-300 hover:text-white transition-colors"
             >
               Contact
             </a>
             <a 
-              href="#contact" 
+              href="/assessment" 
               onClick={() => setIsOpen(false)}
               className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition-colors mt-2"
             >
-              Get Started
+              Free Assessment
             </a>
           </div>
         </div>
