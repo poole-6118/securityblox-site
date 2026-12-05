@@ -1,4 +1,5 @@
-import { Shield, Lock, Eye, ChevronRight, CheckCircle, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { Lock, Eye, ChevronRight, CheckCircle, ArrowRight, Shield } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -7,8 +8,7 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-[#0a0a0f]/80 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Shield className="h-8 w-8 text-blue-500" />
-            <span className="text-xl font-semibold tracking-tight">SecurityBlox</span>
+            <Image src="/logo.png" alt="SecurityBlox" width={140} height={40} className="h-10 w-auto" />
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             <a href="#services" className="hover:text-white transition-colors">Services</a>
@@ -264,8 +264,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
-              <Shield className="h-6 w-6 text-blue-500" />
-              <span className="font-semibold">SecurityBlox</span>
+              <Image src="/logo.png" alt="SecurityBlox" width={120} height={34} className="h-8 w-auto" />
             </div>
             <div className="text-sm text-zinc-500">
               © 2026 SecurityBlox. All rights reserved.
