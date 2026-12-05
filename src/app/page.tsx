@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Lock, Eye, ChevronRight, CheckCircle, ArrowRight, Shield } from 'lucide-react';
+import MobileNav from './components/MobileNav';
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
             Get Started
             <ChevronRight className="h-4 w-4" />
           </a>
+          <MobileNav />
         </div>
       </nav>
 
