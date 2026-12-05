@@ -14,7 +14,27 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "SecurityBlox | Enterprise Cybersecurity Consulting",
-  description: "Expert cybersecurity consulting for compliance, security operations, and vCISO services. SOC 2, CMMC, ISO 27001, HIPAA, FedRAMP certified.",
+  description: "Security Engineering, Not Security Theater. We help cloud-first and regulated teams harden identity, reduce risk, and achieve compliance — without slowing delivery.",
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    title: 'SecurityBlox | Enterprise Cybersecurity Consulting',
+    description: 'Security Engineering, Not Security Theater. Expert-led compliance and security services for cloud-first teams.',
+    images: ['/og-image.png'],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SecurityBlox | Enterprise Cybersecurity Consulting',
+    description: 'Security Engineering, Not Security Theater.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

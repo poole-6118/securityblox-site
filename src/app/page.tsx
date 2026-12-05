@@ -1,41 +1,19 @@
+import Image from 'next/image';
 import { Lock, Shield, ChevronRight, CheckCircle, ArrowRight, FileCheck, Search, AlertTriangle, Cloud, Users } from 'lucide-react';
 import MobileNav from './components/MobileNav';
 
-// Logo component for reuse
+// Logo component using actual SVG
 function Logo({ size = 'default' }: { size?: 'default' | 'small' }) {
-  if (size === 'small') {
-    return (
-      <div className="flex items-center gap-2">
-        <div className="relative w-10 h-10 flex-shrink-0">
-          <div className="absolute top-0.5 left-1 w-8 h-8 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-lg rotate-[-8deg]"></div>
-          <div className="absolute -top-0.5 right-0 w-4 h-4 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-md rotate-[15deg]"></div>
-          <div className="absolute bottom-0 left-0 w-8 h-8 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-lg flex items-center justify-center">
-            <span className="font-bold text-sm tracking-tighter bg-gradient-to-b from-white to-[#5aa5dc] bg-clip-text text-transparent">SB</span>
-          </div>
-          <div className="absolute -bottom-0.5 -left-0.5 w-2 h-2 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-sm"></div>
-        </div>
-        <span className="text-base font-semibold tracking-wide">
-          <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-        </span>
-      </div>
-    );
-  }
-  
+  const height = size === 'small' ? 32 : 44;
   return (
-    <div className="flex items-center gap-3">
-      <div className="relative w-14 h-14 flex-shrink-0">
-        <div className="absolute top-1 left-2 w-11 h-11 bg-gradient-to-br from-[#2a4a6e] to-[#1a2d45] rounded-xl rotate-[-8deg]"></div>
-        <div className="absolute -top-1 right-0 w-6 h-6 bg-gradient-to-br from-[#6bb5ec] to-[#4a95cc] rounded-lg rotate-[15deg]"></div>
-        <div className="absolute bottom-0 left-0 w-11 h-11 bg-gradient-to-br from-[#3a5a8a] to-[#29426a] rounded-xl flex items-center justify-center">
-          <span className="font-bold text-lg tracking-tighter bg-gradient-to-b from-white to-[#5aa5dc] bg-clip-text text-transparent">SB</span>
-        </div>
-        <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-gradient-to-br from-[#6bb5ec] to-[#5aa5dc] rounded-md"></div>
-        <div className="absolute top-2 right-1 w-2 h-2 bg-[#6bb5ec] rounded-sm rotate-12"></div>
-      </div>
-      <span className="text-xl font-semibold tracking-wide">
-        <span className="text-zinc-100">SECURITY</span><span className="text-[#5aa5dc]">BLOX</span>
-      </span>
-    </div>
+    <Image 
+      src="/logo.svg" 
+      alt="SecurityBlox" 
+      width={height * 4} 
+      height={height} 
+      className={size === 'small' ? 'h-8 w-auto' : 'h-11 w-auto'}
+      priority
+    />
   );
 }
 
