@@ -108,14 +108,14 @@ export default function Home() {
           </div>
           
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 animate-fadeInUp delay-100">
-            Security Engineering,
+            AI Is Finding Your Vulnerabilities.
             <br />
-            <span className="gradient-text">Not Security Theater.</span>
+            <span className="gradient-text">The Question Is Who&apos;s Using It.</span>
           </h1>
           
           <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 mb-10 leading-relaxed animate-fadeInUp delay-200">
-            We help cloud-first and regulated teams harden identity, reduce risk, 
-            and achieve compliance — without slowing delivery.
+            Attackers use AI to find gaps faster than ever. We use the same autonomous 
+            techniques to find them first — before they&apos;re exploited.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fadeInUp delay-300">
@@ -123,7 +123,7 @@ export default function Home() {
               href="#contact" 
               className="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-lg transition-all hover:scale-[1.02] btn-glow animate-pulseGlow"
             >
-              Get Your Free Assessment
+              Get Your AI Threat Assessment
               <ArrowRight className="h-5 w-5" />
             </a>
             <a 
@@ -171,10 +171,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center mb-20">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-              Why SecurityBlox?
+              The Threat Landscape Just Changed
             </h2>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              Expert-led. Framework-proven. Built to last.
+              Autonomous attack frameworks are in live intrusions. Your defenses need to keep up.
             </p>
           </div>
 
@@ -183,29 +183,29 @@ export default function Home() {
               <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
                 <Zap className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">Immediate Impact</h3>
+              <h3 className="text-xl font-semibold mb-4">Attacks at Machine Speed</h3>
               <p className="text-zinc-400 leading-relaxed">
-                Hit the ground running with experienced professionals who understand security challenges across industries. No ramp-up time needed.
+                The gap between patch release and exploitation is collapsing to hours. AI attackers probe continuously while your team sleeps.
               </p>
             </div>
 
             <div className="text-center p-8 rounded-2xl hover-lift bg-pulse">
               <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
-                <Award className="h-10 w-10 text-blue-500" />
+                <Search className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">Compliance Ready</h3>
+              <h3 className="text-xl font-semibold mb-4">Automated Discovery</h3>
               <p className="text-zinc-400 leading-relaxed">
-                SOC 2, CMMC, ISO 27001, HIPAA, FedRAMP — we&apos;ve been through the audits and know exactly what it takes to pass.
+                AI finds exposed services, misconfigurations, and vulnerable systems faster than quarterly scans. What took weeks now takes minutes.
               </p>
             </div>
 
             <div className="text-center p-8 rounded-2xl hover-lift bg-pulse">
               <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6 icon-bounce">
-                <Users className="h-10 w-10 text-blue-500" />
+                <AlertTriangle className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">Vendor Neutral</h3>
+              <h3 className="text-xl font-semibold mb-4">Incidents Are Surging</h3>
               <p className="text-zinc-400 leading-relaxed">
-                We recommend what&apos;s right for you, not what pays us the highest commission. Unbiased guidance, always.
+                3x increase in AI-driven incident response engagements. IR firms are turning down retainer clients. The capacity crunch is real.
               </p>
             </div>
           </div>
@@ -217,20 +217,20 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="group">
-              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">15+</div>
-              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Years Experience</div>
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">Hours</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Not Weeks to Findings</div>
+            </div>
+            <div className="group">
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">3x</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">AI Incident Increase</div>
             </div>
             <div className="group">
               <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">100%</div>
               <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Audit Pass Rate</div>
             </div>
             <div className="group">
-              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">50+</div>
-              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Clients Served</div>
-            </div>
-            <div className="group">
-              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">24hr</div>
-              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Response Time</div>
+              <div className="text-5xl font-bold text-blue-500 mb-2 stat-number">Minutes</div>
+              <div className="text-sm text-zinc-500 group-hover:text-zinc-400 transition-colors">Patch-to-Exploit Window</div>
             </div>
           </div>
         </div>
@@ -241,10 +241,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center mb-20">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-              Comprehensive Services
+              Security Built for the AI Era
             </h2>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              End-to-end security services that take you from assessment to certification
+              We use AI-powered autonomous techniques to find what attackers would find — then help you fix it.
             </p>
           </div>
 
@@ -307,60 +307,61 @@ export default function Home() {
               </ul>
             </div>
 
-            {/* Service 3: Vulnerability Management */}
-            <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
+            {/* Service 3: AI Threat Discovery - FLAGSHIP */}
+            <div className="group bg-zinc-900/50 border border-blue-500/30 rounded-2xl p-8 hover-lift border-glow card-shine relative overflow-hidden">
+              <div className="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">FLAGSHIP</div>
               <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
                 <Search className="h-7 w-7 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Vulnerability Management</h3>
+              <h3 className="text-xl font-semibold mb-3">AI Threat Discovery</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
-                Proactive identification and remediation of security vulnerabilities across your infrastructure.
+                Autonomous penetration testing that finds what attackers would find. Results in hours, not weeks.
               </p>
               <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Continuous vulnerability scanning
+                  AI-powered attack surface discovery
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Penetration testing coordination
+                  Live proof-of-concept demos
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Patch management oversight
+                  Continuous exposure monitoring
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Security metrics & KPIs
+                  Executive-ready reporting
                 </li>
               </ul>
             </div>
 
-            {/* Service 4: Incident Response */}
+            {/* Service 4: Machine-Speed Incident Response */}
             <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
               <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
                 <AlertTriangle className="h-7 w-7 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Incident Response Planning</h3>
+              <h3 className="text-xl font-semibold mb-3">Machine-Speed IR</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
-                Prepare for and respond to security incidents with confidence and minimal business impact.
+                Contain breaches in minutes, not hours. Pre-approved containment with human accountability.
               </p>
               <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  IR plan development
+                  Pre-approved containment playbooks
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Tabletop exercises
+                  Automated isolation workflows
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Breach response coordination
+                  Machine-speed tabletops
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Post-incident analysis
+                  Forensic preservation
                 </li>
               </ul>
             </div>
@@ -394,31 +395,31 @@ export default function Home() {
               </ul>
             </div>
 
-            {/* Service 6: Security Awareness */}
+            {/* Service 6: AI System Security */}
             <div className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover-lift border-glow card-shine">
               <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
-                <Users className="h-7 w-7 text-blue-500" />
+                <Lock className="h-7 w-7 text-blue-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Security Awareness Training</h3>
+              <h3 className="text-xl font-semibold mb-3">AI System Security</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
-                Build a security-conscious culture through comprehensive training programs.
+                Secure the AI you&apos;re building. Architecture review, platform evaluation, and agent pentesting.
               </p>
               <ul className="space-y-2.5 text-sm text-zinc-500">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Custom training programs
+                  AI threat modeling
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Phishing simulations
+                  Agent penetration testing
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Security awareness campaigns
+                  Platform security evaluation
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                  Role-based training
+                  Prompt injection protection
                 </li>
               </ul>
             </div>
@@ -431,17 +432,17 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(59,130,246,0.15),_transparent_70%)]"></div>
         <div className="mx-auto max-w-4xl px-6 text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-            Ready to strengthen your security posture?
+            See What AI Attackers See
           </h2>
           <p className="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto">
-            Get a free assessment of your current security and compliance status. 
-            No obligation, just actionable insights.
+            Our AI Threat Assessment shows you exactly what&apos;s exposed. 
+            Results in days, not weeks.
           </p>
           <a 
             href="#contact" 
             className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-10 py-4 rounded-lg transition-all hover:scale-[1.02] text-lg btn-glow"
           >
-            Schedule Your Free Assessment
+            Schedule Your AI Threat Assessment
             <ArrowRight className="h-5 w-5" />
           </a>
         </div>
