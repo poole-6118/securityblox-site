@@ -23,14 +23,14 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-[#0a0a0f]/80 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-          <Logo />
+          <a href="/"><Logo /></a>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-            <a href="#services" className="hover:text-white transition-colors">Services</a>
+            <a href="/services" className="hover:text-white transition-colors">Services</a>
             <a href="#about" className="hover:text-white transition-colors">About</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
           <a 
-            href="#contact" 
+            href="/assessment" 
             className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors btn-glow"
           >
             Free Assessment
