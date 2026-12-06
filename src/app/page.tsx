@@ -271,14 +271,23 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-zinc-800/50">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <Image src="/logo.svg" alt="SecurityBlox" width={140} height={35} className="h-9 w-auto" />
-            <div className="flex items-center gap-8 text-sm text-zinc-500">
-              <Link href="/services" className="hover:text-zinc-300 transition-colors">Services</Link>
-              <Link href="/about" className="hover:text-zinc-300 transition-colors">About</Link>
-              <Link href="/contact" className="hover:text-zinc-300 transition-colors">Contact</Link>
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <Image src="/logo.svg" alt="SecurityBlox" width={140} height={35} className="h-9 w-auto" />
+              <div className="flex items-center gap-8 text-sm text-zinc-500">
+                <Link href="/services" className="hover:text-zinc-300 transition-colors">Services</Link>
+                <Link href="/about" className="hover:text-zinc-300 transition-colors">About</Link>
+                <Link href="/contact" className="hover:text-zinc-300 transition-colors">Contact</Link>
+              </div>
             </div>
-            <p className="text-sm text-zinc-500">© 2026 SecurityBlox. All rights reserved.</p>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-zinc-800/50">
+              <p className="text-sm text-zinc-500">© 2026 SecurityBlox. All rights reserved.</p>
+              <div className="flex items-center gap-6 text-sm text-zinc-500">
+                <a href="https://securityblox.co/privacy-policy/" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+                <a href="https://securityblox.co/terms-of-service/" className="hover:text-zinc-300 transition-colors">Terms of Service</a>
+                <a href="https://securityblox.co/cookie-policy/" className="hover:text-zinc-300 transition-colors">Cookie Policy</a>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

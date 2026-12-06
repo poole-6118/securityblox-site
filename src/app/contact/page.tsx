@@ -180,8 +180,15 @@ export default function ContactPage() {
 
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-zinc-800/50">
-        <div className="mx-auto max-w-6xl text-center text-zinc-500 text-sm">
-          © 2026 SecurityBlox. All rights reserved.
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-zinc-500">© 2026 SecurityBlox. All rights reserved.</p>
+            <div className="flex items-center gap-6 text-sm text-zinc-500">
+              <a href="https://securityblox.co/privacy-policy/" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+              <a href="https://securityblox.co/terms-of-service/" className="hover:text-zinc-300 transition-colors">Terms of Service</a>
+              <a href="https://securityblox.co/cookie-policy/" className="hover:text-zinc-300 transition-colors">Cookie Policy</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
