@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight, CheckCircle, ArrowRight, Shield, FileCheck, Zap, Users } from 'lucide-react';
+import { ChevronRight, CheckCircle, ArrowRight, Shield, FileCheck, Zap, Users, Lock, Search } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -28,34 +28,18 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center justify-center pt-20 px-6">
+      <section className="relative min-h-[85vh] flex items-center justify-center pt-20 px-6">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent pointer-events-none"></div>
         <div className="mx-auto max-w-6xl text-center relative z-10">
-          {/* Credentials badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-            <span className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-1.5 text-sm text-green-400">
-              <CheckCircle className="h-4 w-4" />
-              CMMC Registered
-            </span>
-            <span className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-sm text-blue-400">
-              <CheckCircle className="h-4 w-4" />
-              ISO 27001 Lead Auditor
-            </span>
-            <span className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-1.5 text-sm text-purple-400">
-              <CheckCircle className="h-4 w-4" />
-              CISSP Certified
-            </span>
-          </div>
           
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
-            GRC Engineering
+            Security Consultants
             <br />
-            <span className="text-blue-500">That Actually Works.</span>
+            <span className="text-blue-500">for the AI Era.</span>
           </h1>
           
           <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 mb-10 leading-relaxed">
-            We build security and compliance programs that pass audits and stop threats. 
-            Framework-proven. Expert-led. Built to last.
+            We help organizations build security programs that work — protecting your business today while preparing for the AI-powered threats of tomorrow.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
@@ -70,93 +54,191 @@ export default function Home() {
               href="/services" 
               className="w-full sm:w-auto flex items-center justify-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-medium px-8 py-4 rounded-lg transition-all hover:bg-zinc-800/50"
             >
-              View Services
+              View Our Services
             </Link>
+          </div>
+
+          {/* Credentials */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="inline-flex items-center gap-2 bg-zinc-900/80 border border-zinc-800 rounded-full px-4 py-2 text-sm text-zinc-400">
+              <CheckCircle className="h-4 w-4 text-green-500" />
+              CMMC Registered
+            </span>
+            <span className="inline-flex items-center gap-2 bg-zinc-900/80 border border-zinc-800 rounded-full px-4 py-2 text-sm text-zinc-400">
+              <CheckCircle className="h-4 w-4 text-green-500" />
+              ISO 27001 Lead Auditor
+            </span>
+            <span className="inline-flex items-center gap-2 bg-zinc-900/80 border border-zinc-800 rounded-full px-4 py-2 text-sm text-zinc-400">
+              <CheckCircle className="h-4 w-4 text-green-500" />
+              CISSP Certified
+            </span>
           </div>
         </div>
       </section>
 
-      {/* What We Do - Quick Overview */}
+      {/* What We Do */}
       <section className="py-20 px-6 border-t border-zinc-800/50">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold text-center mb-12">What We Do</h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                <FileCheck className="h-6 w-6 text-blue-500" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Compliance Programs</h3>
-              <p className="text-sm text-zinc-400">SOC 2, ISO 27001, CMMC, FedRAMP, HIPAA</p>
-            </Link>
-
-            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                <Shield className="h-6 w-6 text-blue-500" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Security Engineering</h3>
-              <p className="text-sm text-zinc-400">Cloud architecture, IAM, security operations</p>
-            </Link>
-
-            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                <Zap className="h-6 w-6 text-blue-500" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">AI-Powered Testing</h3>
-              <p className="text-sm text-zinc-400">Autonomous threat discovery & AI security</p>
-            </Link>
-
-            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                <Users className="h-6 w-6 text-blue-500" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Virtual CISO</h3>
-              <p className="text-sm text-zinc-400">Executive security leadership on demand</p>
-            </Link>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">How We Help</h2>
+            <p className="text-zinc-400 max-w-2xl mx-auto">
+              From compliance programs to AI security, we provide the expertise you need to protect your organization.
+            </p>
           </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <FileCheck className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">GRC Engineering</h3>
+              <p className="text-zinc-400 mb-4">
+                Compliance programs that actually protect you. SOC 2, ISO 27001, CMMC, FedRAMP, HIPAA.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
+            </Link>
 
-          <div className="text-center mt-10">
-            <Link href="/services" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium">
-              View all services
-              <ArrowRight className="h-4 w-4" />
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <Zap className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">AI Security</h3>
+              <p className="text-zinc-400 mb-4">
+                Secure the AI you&apos;re building. Threat modeling, penetration testing, and platform evaluation.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
+            </Link>
+
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <Search className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">AI-Powered Testing</h3>
+              <p className="text-zinc-400 mb-4">
+                Autonomous penetration testing that finds what attackers would find — in hours, not weeks.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
+            </Link>
+
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <Shield className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Security Engineering</h3>
+              <p className="text-zinc-400 mb-4">
+                Cloud architecture, identity management, and security operations built right.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
+            </Link>
+
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <Users className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Virtual CISO</h3>
+              <p className="text-zinc-400 mb-4">
+                Executive security leadership without the full-time cost. Strategy, oversight, and board reporting.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
+            </Link>
+
+            <Link href="/services" className="group bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-blue-500/30 transition-all">
+              <div className="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors">
+                <Lock className="h-7 w-7 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Incident Response</h3>
+              <p className="text-zinc-400 mb-4">
+                When breaches happen, speed matters. Pre-planned response with machine-speed containment.
+              </p>
+              <span className="text-blue-400 text-sm font-medium group-hover:underline">Learn more →</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 px-6 border-t border-zinc-800/50 bg-zinc-900/30">
+      {/* Why SecurityBlox */}
+      <section className="py-20 px-6 border-t border-zinc-800/50 bg-zinc-900/30">
         <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">100%</div>
-              <div className="text-sm text-zinc-500">Audit Pass Rate</div>
+              <h2 className="text-3xl font-bold mb-6">Why SecurityBlox?</h2>
+              <p className="text-zinc-400 text-lg mb-8">
+                We&apos;re not just consultants — we&apos;re security engineers who understand compliance, and compliance experts who understand real threats.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <span className="font-semibold">100% audit pass rate</span>
+                    <p className="text-sm text-zinc-500">Every client, every framework, every time.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <span className="font-semibold">AI-native approach</span>
+                    <p className="text-sm text-zinc-500">We use AI to find threats faster and secure AI systems.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <span className="font-semibold">Vendor-neutral advice</span>
+                    <p className="text-sm text-zinc-500">Recommendations based on what works, not partnerships.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <span className="font-semibold">Programs that last</span>
+                    <p className="text-sm text-zinc-500">We build for sustainability, not just the next audit.</p>
+                  </div>
+                </li>
+              </ul>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">15+</div>
-              <div className="text-sm text-zinc-500">Years Experience</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">50+</div>
-              <div className="text-sm text-zinc-500">Clients Served</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-500 mb-2">24hr</div>
-              <div className="text-sm text-zinc-500">Response Time</div>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center">
+                <div className="text-4xl font-bold text-blue-500 mb-2">15+</div>
+                <div className="text-sm text-zinc-500">Years Experience</div>
+              </div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center">
+                <div className="text-4xl font-bold text-blue-500 mb-2">50+</div>
+                <div className="text-sm text-zinc-500">Clients Served</div>
+              </div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center">
+                <div className="text-4xl font-bold text-blue-500 mb-2">100%</div>
+                <div className="text-sm text-zinc-500">Audit Pass Rate</div>
+              </div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center">
+                <div className="text-4xl font-bold text-blue-500 mb-2">24hr</div>
+                <div className="text-sm text-zinc-500">Response Time</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Industries */}
-      <section className="py-20 px-6 border-t border-zinc-800/50">
+      <section className="py-16 px-6 border-t border-zinc-800/50">
         <div className="mx-auto max-w-6xl text-center">
-          <h2 className="text-2xl font-bold mb-10">Trusted By Security-Conscious Organizations</h2>
-          <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-6 text-zinc-500">
-            <span className="font-medium">Government Contractors</span>
-            <span className="font-medium">Healthcare Organizations</span>
-            <span className="font-medium">SaaS Companies</span>
-            <span className="font-medium">Financial Services</span>
+          <h2 className="text-2xl font-bold mb-10">Industries We Serve</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+              <h3 className="font-semibold">Government Contractors</h3>
+              <p className="text-sm text-zinc-500 mt-1">CMMC, FedRAMP, NIST</p>
+            </div>
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+              <h3 className="font-semibold">Healthcare</h3>
+              <p className="text-sm text-zinc-500 mt-1">HIPAA, HITRUST</p>
+            </div>
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+              <h3 className="font-semibold">SaaS Companies</h3>
+              <p className="text-sm text-zinc-500 mt-1">SOC 2, ISO 27001</p>
+            </div>
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+              <h3 className="font-semibold">Financial Services</h3>
+              <p className="text-sm text-zinc-500 mt-1">PCI DSS, SOX</p>
+            </div>
           </div>
         </div>
       </section>
@@ -164,9 +246,9 @@ export default function Home() {
       {/* CTA */}
       <section className="py-20 px-6 border-t border-zinc-800/50">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready to build a security program that works?</h2>
+          <h2 className="text-3xl font-bold mb-6">Ready to strengthen your security?</h2>
           <p className="text-lg text-zinc-400 mb-10">
-            Start with a free assessment. We&apos;ll identify gaps and build a roadmap.
+            Start with a free assessment. We&apos;ll identify gaps, prioritize risks, and build a roadmap.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link 
