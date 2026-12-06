@@ -12,9 +12,10 @@ export default function ServicesPage() {
             <Image src="/logo.svg" alt="SecurityBlox" width={176} height={44} className="h-11 w-auto" priority />
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <Link href="/services" className="text-white">Services</Link>
-            <Link href="/#about" className="hover:text-white transition-colors">About</Link>
-            <Link href="/#contact" className="hover:text-white transition-colors">Contact</Link>
+            <Link href="/about" className="hover:text-white transition-colors">About</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
           <Link 
             href="/assessment" 
