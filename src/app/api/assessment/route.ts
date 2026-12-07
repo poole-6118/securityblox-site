@@ -8,7 +8,7 @@ const HUBSPOT_API = 'https://api.hubapi.com/crm/v3/objects/contacts';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { email, company, overallScore, maturityLevel, topGaps, functionScores, responses } = body;
+    const { email, company, overallScore, maturityLevel, topGaps, functionScores, responses, userComments } = body;
 
     if (!email) {
       return NextResponse.json({ error: 'Email required' }, { status: 400 });
@@ -52,7 +52,10 @@ Function Scores:
 ${scoresText}
 
 Top Gaps:
-${gapsText}`;
+${gapsText}${userComments ? `
+
+Additional Context:
+${userComments}` : ''}`;
 
         const response = await fetch(HUBSPOT_API, {
           method: 'POST',

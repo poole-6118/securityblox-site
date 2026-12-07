@@ -135,6 +135,7 @@ export default function AssessmentPage() {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [userComments, setUserComments] = useState('');
 
   // Calculate totals
   const totalTopics = useMemo(() => 
@@ -212,6 +213,7 @@ export default function AssessmentPage() {
           maturityLevel: getMaturityLabel(overallScore),
           topGaps: gaps.slice(0, 5).map(g => ({ name: g.name, function: g.function, rating: g.rating })),
           functionScores: functionScores.map(f => ({ name: f.name, score: f.score })),
+          userComments: userComments || null,
         }),
       }).catch(err => console.error('HubSpot sync error:', err));
     } catch (err) {
@@ -512,6 +514,15 @@ export default function AssessmentPage() {
               className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
+          <div>
+            <textarea
+              value={userComments}
+              onChange={(e) => setUserComments(e.target.value)}
+              placeholder="Any additional context? (e.g., industry, compliance requirements, upcoming initiatives...)"
+              className="w-full h-24 px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+            />
+            <p className="text-xs text-zinc-500 mt-1 text-left">Optional notes will be included in your report</p>
+          </div>
           <button
             type="submit"
             className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition-all hover:scale-[1.02]"
@@ -622,6 +633,69 @@ export default function AssessmentPage() {
                   })}
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Maturity Level Legend */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+            <h3 className="text-lg font-semibold mb-4">Understanding Maturity Levels</h3>
+            <p className="text-zinc-400 text-sm mb-6">
+              This assessment measures your security program against a 5-level maturity model based on industry frameworks like NIST CSF and CMMI.
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {maturityLevels.map((level, i) => (
+                <div key={level.name} className={`p-3 rounded-lg border ${
+                  i === 0 ? 'border-red-500/30 bg-red-500/5' :
+                  i === 1 ? 'border-orange-500/30 bg-orange-500/5' :
+                  i === 2 ? 'border-yellow-500/30 bg-yellow-500/5' :
+                  i === 3 ? 'border-green-500/30 bg-green-500/5' :
+                  'border-blue-500/30 bg-blue-500/5'
+                }`}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${
+                      i === 0 ? 'bg-red-500' : i === 1 ? 'bg-orange-500' : i === 2 ? 'bg-yellow-500' : i === 3 ? 'bg-green-500' : 'bg-blue-500'
+                    }`}>{i + 1}</span>
+                    <span className="font-medium text-sm">{level.name}</span>
+                  </div>
+                  <p className="text-xs text-zinc-400">{level.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Executive Narrative */}
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
+            <h3 className="text-lg font-semibold mb-4">Executive Summary</h3>
+            <div className="prose prose-invert prose-sm max-w-none text-zinc-300 space-y-4">
+              <p>
+                {company ? `${company}'s` : 'Your organization\'s'} security program achieved an overall maturity score of <strong className={getMaturityColor(overallScore)}>{overallScore.toFixed(1)} out of 5.0</strong>, 
+                placing it at the <strong className={getMaturityColor(overallScore)}>{getMaturityLabel(overallScore)}</strong> maturity level.
+                {overallScore >= 4 ? ' This represents a well-established and continuously improving security posture.' :
+                 overallScore >= 3 ? ' This indicates a security program with defined processes that can be enhanced through optimization and automation.' :
+                 overallScore >= 2 ? ' This suggests foundational controls are in place but processes need formalization and consistent application.' :
+                 ' This indicates an early-stage security program requiring immediate attention to establish basic controls and policies.'}
+              </p>
+              <p>
+                <strong>Key Strengths:</strong> {functionScores.filter(f => f.score >= 3.5).length > 0 
+                  ? `Strong performance in ${functionScores.filter(f => f.score >= 3.5).map(f => f.name).join(', ')} demonstrates mature capabilities in these areas.`
+                  : 'Focus on building foundational capabilities across all security functions to establish a baseline of maturity.'}
+              </p>
+              <p>
+                <strong>Priority Areas:</strong> {topGaps.length > 0
+                  ? `The assessment identified ${topGaps.length} area${topGaps.length > 1 ? 's' : ''} requiring attention, with the most critical being ${topGaps.slice(0, 3).map(g => g.name).join(', ')}. These gaps primarily affect your ${[...new Set(topGaps.slice(0, 3).map(g => g.function))].join(' and ')} capabilities.`
+                  : 'No significant gaps were identified. Continue to monitor and improve all areas.'}
+              </p>
+              <p>
+                <strong>Recommended Focus:</strong> {
+                  overallScore < 2 
+                    ? 'Prioritize establishing basic security policies, deploying foundational controls, and gaining visibility into your environment. Quick wins in asset management and access controls will provide immediate risk reduction.'
+                    : overallScore < 3 
+                    ? 'Focus on documenting and standardizing security processes. Implement consistent practices across all business units and establish metrics to measure effectiveness.'
+                    : overallScore < 4
+                    ? 'Pursue automation of security processes, implement continuous monitoring, and establish KPIs to drive data-informed decisions. Consider industry certifications like SOC 2 or ISO 27001.'
+                    : 'Maintain your strong posture through continuous improvement, threat hunting, and staying ahead of emerging threats. Share knowledge and mentor other organizations in your industry.'
+                }
+              </p>
             </div>
           </div>
 
@@ -827,6 +901,66 @@ export default function AssessmentPage() {
     </div>
 
     <div class="section">
+      <h2 class="section-title">Executive Summary</h2>
+      <p style="margin-bottom: 15px;">
+        ${company ? company + "'s" : "Your organization's"} security program achieved an overall maturity score of <strong style="color: ${scoreColor}">${overallScore.toFixed(1)} out of 5.0</strong>, 
+        placing it at the <strong style="color: ${scoreColor}">${getMaturityLabel(overallScore)}</strong> maturity level.
+        ${overallScore >= 4 ? ' This represents a well-established and continuously improving security posture.' :
+         overallScore >= 3 ? ' This indicates a security program with defined processes that can be enhanced through optimization and automation.' :
+         overallScore >= 2 ? ' This suggests foundational controls are in place but processes need formalization and consistent application.' :
+         ' This indicates an early-stage security program requiring immediate attention to establish basic controls and policies.'}
+      </p>
+      <p style="margin-bottom: 15px;">
+        <strong>Key Strengths:</strong> ${functionScores.filter(f => f.score >= 3.5).length > 0 
+          ? 'Strong performance in ' + functionScores.filter(f => f.score >= 3.5).map(f => f.name).join(', ') + ' demonstrates mature capabilities in these areas.'
+          : 'Focus on building foundational capabilities across all security functions to establish a baseline of maturity.'}
+      </p>
+      <p style="margin-bottom: 15px;">
+        <strong>Priority Areas:</strong> ${topGaps.length > 0
+          ? 'The assessment identified ' + topGaps.length + ' area' + (topGaps.length > 1 ? 's' : '') + ' requiring attention, with the most critical being ' + topGaps.slice(0, 3).map(g => g.name).join(', ') + '.'
+          : 'No significant gaps were identified. Continue to monitor and improve all areas.'}
+      </p>
+      <p>
+        <strong>Recommended Focus:</strong> ${
+          overallScore < 2 
+            ? 'Prioritize establishing basic security policies, deploying foundational controls, and gaining visibility into your environment.'
+            : overallScore < 3 
+            ? 'Focus on documenting and standardizing security processes. Implement consistent practices across all business units.'
+            : overallScore < 4
+            ? 'Pursue automation of security processes, implement continuous monitoring, and establish KPIs. Consider certifications like SOC 2 or ISO 27001.'
+            : 'Maintain your strong posture through continuous improvement, threat hunting, and staying ahead of emerging threats.'
+        }
+      </p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Understanding Maturity Levels</h2>
+      <p style="color: #a1a1aa; font-size: 14px; margin-bottom: 15px;">This assessment uses a 5-level maturity model based on industry frameworks like NIST CSF and CMMI.</p>
+      <div style="display: grid; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #ef444411; border: 1px solid #ef444433; border-radius: 8px;">
+          <span style="width: 24px; height: 24px; background: #ef4444; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">1</span>
+          <div><strong>Initial</strong> — Ad-hoc, reactive processes with little documentation</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f9731611; border: 1px solid #f9731633; border-radius: 8px;">
+          <span style="width: 24px; height: 24px; background: #f97316; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">2</span>
+          <div><strong>Developing</strong> — Basic processes emerging, some documentation</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #eab30811; border: 1px solid #eab30833; border-radius: 8px;">
+          <span style="width: 24px; height: 24px; background: #eab308; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">3</span>
+          <div><strong>Defined</strong> — Documented and standardized processes</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #22c55e11; border: 1px solid #22c55e33; border-radius: 8px;">
+          <span style="width: 24px; height: 24px; background: #22c55e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">4</span>
+          <div><strong>Managed</strong> — Measured, controlled, and regularly reviewed</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #3b82f611; border: 1px solid #3b82f633; border-radius: 8px;">
+          <span style="width: 24px; height: 24px; background: #3b82f6; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">5</span>
+          <div><strong>Optimized</strong> — Continuously improving with automation</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
       <h2 class="section-title">Function Scores</h2>
       ${functionScores.map(fn => {
         const color = fn.score >= 4 ? '#22c55e' : fn.score >= 3 ? '#eab308' : fn.score >= 2 ? '#f97316' : '#ef4444';
@@ -863,6 +997,11 @@ export default function AssessmentPage() {
         return '<div class="topic-group"><div class="topic-group-title">' + fn.name + '</div>' + topicRows + '</div>';
       }).join('')}
     </div>
+
+    ${userComments ? `<div class="section">
+      <h2 class="section-title">Additional Context</h2>
+      <p style="white-space: pre-wrap;">${userComments.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+    </div>` : ''}
 
     <div class="cta">
       <h3 class="cta-title">Want Help Improving Your Score?</h3>
