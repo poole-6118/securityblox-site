@@ -755,53 +755,135 @@ export default function AssessmentPage() {
               </a>
               <button
                 onClick={() => {
-                  // Generate downloadable report
-                  const reportContent = `
-SECURITY MATURITY ASSESSMENT REPORT
-Generated: ${new Date().toLocaleDateString()}
-${company ? `Organization: ${company}` : ''}
-Email: ${email}
+                  // Generate branded HTML report
+                  const scoreColor = overallScore >= 4 ? '#22c55e' : overallScore >= 3 ? '#eab308' : overallScore >= 2 ? '#f97316' : '#ef4444';
+                  const reportHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Maturity Assessment - ${company || 'Report'}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #e4e4e7; line-height: 1.6; padding: 40px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #27272a; }
+    .logo { font-size: 24px; font-weight: bold; color: #3b82f6; margin-bottom: 10px; }
+    .title { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+    .subtitle { color: #71717a; }
+    .score-card { background: linear-gradient(135deg, #18181b, #1f1f23); border: 1px solid #27272a; border-radius: 16px; padding: 30px; margin-bottom: 30px; text-align: center; }
+    .score-circle { width: 150px; height: 150px; border-radius: 50%; border: 8px solid ${scoreColor}; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .score-value { font-size: 48px; font-weight: bold; color: ${scoreColor}; }
+    .score-label { color: #a1a1aa; font-size: 14px; }
+    .maturity-badge { display: inline-block; background: ${scoreColor}22; color: ${scoreColor}; padding: 6px 16px; border-radius: 20px; font-weight: 600; }
+    .section { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .section-title::before { content: ''; width: 4px; height: 20px; background: #3b82f6; border-radius: 2px; }
+    .function-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #27272a; }
+    .function-row:last-child { border-bottom: none; }
+    .function-name { font-weight: 500; }
+    .function-score { font-weight: 600; }
+    .progress-bar { width: 150px; height: 8px; background: #27272a; border-radius: 4px; overflow: hidden; margin-left: 15px; }
+    .progress-fill { height: 100%; border-radius: 4px; }
+    .gap-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #27272a; }
+    .gap-item:last-child { border-bottom: none; }
+    .gap-number { width: 28px; height: 28px; background: #ef4444; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+    .gap-number.warning { background: #f97316; }
+    .gap-content { flex: 1; }
+    .gap-name { font-weight: 500; }
+    .gap-function { color: #71717a; font-size: 14px; }
+    .topic-group { margin-bottom: 20px; }
+    .topic-group-title { font-weight: 600; color: #3b82f6; margin-bottom: 10px; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+    .topic-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1f1f23; font-size: 14px; }
+    .topic-row:last-child { border-bottom: none; }
+    .level-badge { padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+    .level-1 { background: #ef444422; color: #ef4444; }
+    .level-2 { background: #f9731622; color: #f97316; }
+    .level-3 { background: #eab30822; color: #eab308; }
+    .level-4 { background: #22c55e22; color: #22c55e; }
+    .level-5 { background: #3b82f622; color: #3b82f6; }
+    .cta { background: linear-gradient(135deg, #3b82f622, #8b5cf622); border: 1px solid #3b82f644; border-radius: 16px; padding: 30px; text-align: center; margin-top: 30px; }
+    .cta-title { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+    .cta-text { color: #a1a1aa; margin-bottom: 20px; }
+    .cta-button { display: inline-block; background: #3b82f6; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .footer { text-align: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid #27272a; color: #71717a; font-size: 14px; }
+    @media print { body { background: white; color: #1f1f23; } .section, .score-card { background: #f4f4f5; border-color: #e4e4e7; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">SB SECURITYBLOX</div>
+      <h1 class="title">Security Maturity Assessment</h1>
+      <p class="subtitle">Generated ${new Date().toLocaleDateString()} ${company ? `for ${company}` : ''}</p>
+    </div>
 
-================================================================================
-OVERALL MATURITY SCORE: ${overallScore.toFixed(1)} / 5.0 (${getMaturityLabel(overallScore)})
-================================================================================
+    <div class="score-card">
+      <div class="score-circle">
+        <span class="score-value">${overallScore.toFixed(1)}</span>
+        <span class="score-label">out of 5</span>
+      </div>
+      <div class="maturity-badge">${getMaturityLabel(overallScore)} Maturity</div>
+    </div>
 
-FUNCTION SCORES:
-${functionScores.map(fn => `  ${fn.name}: ${fn.score.toFixed(1)} / 5.0 (${getMaturityLabel(fn.score)})`).join('\n')}
+    <div class="section">
+      <h2 class="section-title">Function Scores</h2>
+      ${functionScores.map(fn => {
+        const color = fn.score >= 4 ? '#22c55e' : fn.score >= 3 ? '#eab308' : fn.score >= 2 ? '#f97316' : '#ef4444';
+        return `<div class="function-row">
+          <span class="function-name">${fn.name}</span>
+          <div style="display: flex; align-items: center;">
+            <span class="function-score" style="color: ${color}">${fn.score.toFixed(1)}</span>
+            <div class="progress-bar"><div class="progress-fill" style="width: ${(fn.score/5)*100}%; background: ${color}"></div></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
 
-================================================================================
-TOP GAPS IDENTIFIED (${topGaps.length} total):
-================================================================================
-${topGaps.slice(0, 10).map((gap, i) => `${i + 1}. ${gap.name} (${gap.function}) - Level ${gap.rating || 'Not Rated'}`).join('\n')}
+    <div class="section">
+      <h2 class="section-title">Top Gaps to Address</h2>
+      ${topGaps.slice(0, 5).map((gap, i) => `<div class="gap-item">
+        <div class="gap-number ${gap.rating > 1 ? 'warning' : ''}">${i + 1}</div>
+        <div class="gap-content">
+          <div class="gap-name">${gap.name}</div>
+          <div class="gap-function">${gap.function} · Level ${gap.rating || 0}</div>
+        </div>
+      </div>`).join('')}
+    </div>
 
-================================================================================
-DETAILED TOPIC RATINGS:
-================================================================================
-${assessmentFunctions.map(fn => `
-${fn.name.toUpperCase()}:
-${fn.topics.map(t => `  - ${t.name}: ${ratings[t.id] ? `Level ${ratings[t.id]} (${maturityLevels[ratings[t.id] - 1]?.name || 'Unknown'})` : 'Not Rated'}`).join('\n')}`).join('\n')}
+    <div class="section">
+      <h2 class="section-title">Detailed Ratings</h2>
+      ${assessmentFunctions.map(fn => `<div class="topic-group">
+        <div class="topic-group-title">${fn.name}</div>
+        ${fn.topics.map(t => {
+          const rating = ratings[t.id] || 0;
+          const levelClass = rating > 0 ? \`level-\${rating}\` : '';
+          return \`<div class="topic-row">
+            <span>\${t.name}</span>
+            <span class="level-badge \${levelClass}">\${rating > 0 ? \`Level \${rating}\` : 'Not Rated'}</span>
+          </div>\`;
+        }).join('')}
+      </div>`).join('')}
+    </div>
 
-================================================================================
-RECOMMENDATIONS:
-================================================================================
-${topGaps.slice(0, 5).map((gap, i) => `${i + 1}. ${gap.name}: Address this ${gap.rating <= 1 ? 'critical' : 'important'} gap in your ${gap.function} function.`).join('\n')}
+    <div class="cta">
+      <h3 class="cta-title">Want Help Improving Your Score?</h3>
+      <p class="cta-text">SecurityBlox can help you build a roadmap to close these gaps.</p>
+      <a href="https://securityblox.co/#contact" class="cta-button">Schedule a Consultation</a>
+    </div>
 
-================================================================================
-NEXT STEPS:
-================================================================================
-Contact SecurityBlox for a free consultation to discuss your results and 
-create a roadmap for improvement.
-
-Website: https://securityblox.co
-Email: hello@securityblox.co
-
-© ${new Date().getFullYear()} SecurityBlox LLC. All rights reserved.
-`;
-                  const blob = new Blob([reportContent], { type: 'text/plain' });
+    <div class="footer">
+      <p>© ${new Date().getFullYear()} SecurityBlox LLC. All rights reserved.</p>
+      <p>securityblox.co · hello@securityblox.co</p>
+    </div>
+  </div>
+</body>
+</html>`;
+                  const blob = new Blob([reportHTML], { type: 'text/html' });
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement('a');
                   a.href = url;
-                  a.download = `SecurityBlox-Assessment-${new Date().toISOString().split('T')[0]}.txt`;
+                  a.download = `SecurityBlox-Assessment-${new Date().toISOString().split('T')[0]}.html`;
                   document.body.appendChild(a);
                   a.click();
                   document.body.removeChild(a);
