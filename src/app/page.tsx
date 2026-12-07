@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, CheckCircle, ArrowRight, Shield, FileCheck, Zap, Users, Lock, Search } from 'lucide-react';
+import MobileNav from './components/MobileNav';
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
             Free Assessment
             <ChevronRight className="h-4 w-4" />
           </Link>
+          <MobileNav />
         </div>
       </nav>
 

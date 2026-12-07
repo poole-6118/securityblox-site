@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import MobileNav from '../components/MobileNav';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -23,6 +24,7 @@ export default function ContactPage() {
           >
             Free Assessment
           </Link>
+          <MobileNav />
         </div>
       </nav>
 
