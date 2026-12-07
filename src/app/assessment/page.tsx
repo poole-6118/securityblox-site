@@ -641,32 +641,77 @@ export default function AssessmentPage() {
             </div>
           )}
 
-          {/* Recommendations */}
+          {/* Recommendations - Dynamic based on actual gaps */}
           <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 mb-8">
             <div className="flex items-center gap-3 mb-6">
               <TrendingUp className="h-6 w-6 text-blue-500" />
               <h3 className="text-lg font-semibold">Recommended Next Steps</h3>
             </div>
-            <div className="grid md:grid-cols-2 gap-4">
-              {overallScore < 2.5 && (
-                <div className="p-4 border border-zinc-700 rounded-xl">
-                  <h4 className="font-medium mb-2">1. Establish Foundations</h4>
-                  <p className="text-sm text-zinc-400">Focus on documenting policies and implementing basic controls in your lowest-scoring areas.</p>
-                </div>
-              )}
-              {topGaps.length > 0 && (
-                <div className="p-4 border border-zinc-700 rounded-xl">
-                  <h4 className="font-medium mb-2">{overallScore < 2.5 ? '2' : '1'}. Address Critical Gaps</h4>
-                  <p className="text-sm text-zinc-400">Prioritize {topGaps[0]?.name} and {topGaps[1]?.name} as your top improvement areas.</p>
-                </div>
-              )}
-              <div className="p-4 border border-zinc-700 rounded-xl">
-                <h4 className="font-medium mb-2">{overallScore < 2.5 && topGaps.length > 0 ? '3' : topGaps.length > 0 ? '2' : '1'}. Build a Roadmap</h4>
-                <p className="text-sm text-zinc-400">Create a 12-month security improvement plan with clear milestones and ownership.</p>
-              </div>
-              <div className="p-4 border border-zinc-700 rounded-xl">
-                <h4 className="font-medium mb-2">{overallScore < 2.5 && topGaps.length > 0 ? '4' : topGaps.length > 0 ? '3' : '2'}. Measure Progress</h4>
-                <p className="text-sm text-zinc-400">Implement KPIs for each security function and track improvement over time.</p>
+            <div className="space-y-4">
+              {/* Dynamic recommendations based on specific gaps */}
+              {topGaps.slice(0, 3).map((gap, i) => {
+                const recommendations: Record<string, string> = {
+                  'security-governance': 'Establish a formal security governance structure with defined roles, a security steering committee, and regular executive reporting.',
+                  'data-governance': 'Implement a data classification scheme and assign data owners for all critical data assets.',
+                  'standards-privacy': 'Conduct a compliance gap assessment and create a roadmap for regulatory alignment.',
+                  'security-budget': 'Develop a security budget framework tied to risk metrics and business objectives.',
+                  'asset-management': 'Deploy an asset discovery tool and establish a CMDB for hardware, software, and data assets.',
+                  'risk-threats': 'Implement a formal risk assessment methodology and conduct quarterly threat modeling sessions.',
+                  'threat-intelligence': 'Subscribe to threat intelligence feeds relevant to your industry and integrate with your SIEM.',
+                  'third-party-risk': 'Establish a vendor risk assessment process with security questionnaires and periodic reviews.',
+                  'endpoint-mdm': 'Deploy EDR on all endpoints and implement MDM for mobile devices with security baselines.',
+                  'network-security': 'Implement network segmentation and deploy next-gen firewalls with IDS/IPS capabilities.',
+                  'vulnerability-management': 'Establish a vulnerability scanning cadence and define SLAs for patching by severity.',
+                  'identity-access': 'Implement SSO and MFA across all applications, and conduct quarterly access reviews.',
+                  'cloud-security': 'Deploy CSPM tools and establish cloud security baselines for all environments.',
+                  'secure-development': 'Integrate SAST/DAST into your CI/CD pipeline and train developers on secure coding.',
+                  'security-awareness': 'Launch a security awareness program with phishing simulations and role-based training.',
+                  'dlp': 'Implement DLP controls for email and cloud storage, focusing on sensitive data types.',
+                  'encryption': 'Enable encryption at rest for databases and storage, and enforce TLS 1.2+ for all connections.',
+                  'physical-security': 'Implement badge access controls and visitor management for all facilities.',
+                  'mobile-security': 'Enforce device encryption and implement app allow-listing for corporate mobile devices.',
+                  'hardening': 'Create CIS-based hardening standards and automate compliance checking.',
+                  'saas-security': 'Deploy a CASB and conduct security assessments of all SaaS applications.',
+                  'iot-ot': 'Segment IoT/OT networks and implement monitoring for anomalous device behavior.',
+                  'ai-security': 'Establish AI governance policies and conduct security reviews of AI/ML implementations.',
+                  'brand-protection': 'Deploy domain monitoring and implement DMARC/DKIM/SPF for email authentication.',
+                  'security-logging': 'Centralize logs from all critical systems with at least 90-day retention.',
+                  'security-monitoring': 'Deploy a SIEM with 24/7 alerting and establish incident escalation procedures.',
+                  'incident-response': 'Document incident response playbooks and conduct tabletop exercises quarterly.',
+                  'business-continuity': 'Develop and test business continuity plans for critical systems annually.',
+                };
+                const rec = recommendations[gap.id] || `Address ${gap.name} by documenting current state and defining target maturity level.`;
+                return (
+                  <div key={gap.id} className="p-4 border border-zinc-700 rounded-xl">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                        gap.rating <= 1 ? 'bg-red-500' : 'bg-orange-500'
+                      } text-white`}>{i + 1}</span>
+                      <h4 className="font-medium">{gap.name}</h4>
+                      <span className="text-xs text-zinc-500">({gap.function})</span>
+                    </div>
+                    <p className="text-sm text-zinc-400">{rec}</p>
+                  </div>
+                );
+              })}
+              
+              {/* Overall maturity advice */}
+              <div className="p-4 border border-blue-500/30 bg-blue-500/5 rounded-xl mt-6">
+                <h4 className="font-medium mb-2 text-blue-400">
+                  {overallScore < 2 ? 'Foundation Building Required' : 
+                   overallScore < 3 ? 'Process Formalization Needed' :
+                   overallScore < 4 ? 'Optimization Opportunity' : 'Continuous Improvement'}
+                </h4>
+                <p className="text-sm text-zinc-400">
+                  {overallScore < 2 
+                    ? `Your security program is in early stages. Focus on establishing basic policies, deploying foundational controls, and gaining visibility into your environment. Start with ${topGaps[0]?.name || 'your lowest-scoring areas'}.`
+                    : overallScore < 3 
+                    ? `You have foundational controls in place. Focus on formalizing processes, documenting procedures, and implementing consistent practices across ${functionScores.filter(f => f.score < 2.5).map(f => f.name).join(', ') || 'all functions'}.`
+                    : overallScore < 4
+                    ? `Your security program is well-established. Focus on optimization, automation, and metrics-driven improvement in ${functionScores.filter(f => f.score < 3.5).map(f => f.name).join(', ') || 'remaining gap areas'}.`
+                    : `Excellent maturity! Focus on continuous improvement, threat hunting, and staying ahead of emerging risks. Consider pursuing advanced certifications.`
+                  }
+                </p>
               </div>
             </div>
           </div>
@@ -687,7 +732,59 @@ export default function AssessmentPage() {
                 <ArrowRight className="h-5 w-5" />
               </a>
               <button
-                onClick={() => window.print()}
+                onClick={() => {
+                  // Generate downloadable report
+                  const reportContent = `
+SECURITY MATURITY ASSESSMENT REPORT
+Generated: ${new Date().toLocaleDateString()}
+${company ? `Organization: ${company}` : ''}
+Email: ${email}
+
+================================================================================
+OVERALL MATURITY SCORE: ${overallScore.toFixed(1)} / 5.0 (${getMaturityLabel(overallScore)})
+================================================================================
+
+FUNCTION SCORES:
+${functionScores.map(fn => `  ${fn.name}: ${fn.score.toFixed(1)} / 5.0 (${getMaturityLabel(fn.score)})`).join('\n')}
+
+================================================================================
+TOP GAPS IDENTIFIED (${topGaps.length} total):
+================================================================================
+${topGaps.slice(0, 10).map((gap, i) => `${i + 1}. ${gap.name} (${gap.function}) - Level ${gap.rating || 'Not Rated'}`).join('\n')}
+
+================================================================================
+DETAILED TOPIC RATINGS:
+================================================================================
+${assessmentFunctions.map(fn => `
+${fn.name.toUpperCase()}:
+${fn.topics.map(t => `  - ${t.name}: ${ratings[t.id] ? `Level ${ratings[t.id]} (${maturityLevels[ratings[t.id] - 1]?.name || 'Unknown'})` : 'Not Rated'}`).join('\n')}`).join('\n')}
+
+================================================================================
+RECOMMENDATIONS:
+================================================================================
+${topGaps.slice(0, 5).map((gap, i) => `${i + 1}. ${gap.name}: Address this ${gap.rating <= 1 ? 'critical' : 'important'} gap in your ${gap.function} function.`).join('\n')}
+
+================================================================================
+NEXT STEPS:
+================================================================================
+Contact SecurityBlox for a free consultation to discuss your results and 
+create a roadmap for improvement.
+
+Website: https://securityblox.co
+Email: hello@securityblox.co
+
+© ${new Date().getFullYear()} SecurityBlox LLC. All rights reserved.
+`;
+                  const blob = new Blob([reportContent], { type: 'text/plain' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `SecurityBlox-Assessment-${new Date().toISOString().split('T')[0]}.txt`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                }}
                 className="inline-flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-8 py-3 rounded-lg transition-colors"
               >
                 <Download className="h-5 w-5" />
