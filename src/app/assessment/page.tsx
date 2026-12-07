@@ -853,17 +853,15 @@ export default function AssessmentPage() {
 
     <div class="section">
       <h2 class="section-title">Detailed Ratings</h2>
-      ${assessmentFunctions.map(fn => `<div class="topic-group">
-        <div class="topic-group-title">${fn.name}</div>
-        ${fn.topics.map(t => {
+      ${assessmentFunctions.map(fn => {
+        const topicRows = fn.topics.map(t => {
           const rating = ratings[t.id] || 0;
-          const levelClass = rating > 0 ? \`level-\${rating}\` : '';
-          return \`<div class="topic-row">
-            <span>\${t.name}</span>
-            <span class="level-badge \${levelClass}">\${rating > 0 ? \`Level \${rating}\` : 'Not Rated'}</span>
-          </div>\`;
-        }).join('')}
-      </div>`).join('')}
+          const levelClass = rating > 0 ? 'level-' + rating : '';
+          const levelText = rating > 0 ? 'Level ' + rating : 'Not Rated';
+          return '<div class="topic-row"><span>' + t.name + '</span><span class="level-badge ' + levelClass + '">' + levelText + '</span></div>';
+        }).join('');
+        return '<div class="topic-group"><div class="topic-group-title">' + fn.name + '</div>' + topicRows + '</div>';
+      }).join('')}
     </div>
 
     <div class="cta">
