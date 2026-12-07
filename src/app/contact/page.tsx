@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import MobileNav from '../components/MobileNav';
+import ServicesDropdown from '../components/ServicesDropdown';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -14,7 +15,7 @@ export default function ContactPage() {
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <ServicesDropdown />
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="text-white">Contact</Link>
           </div>

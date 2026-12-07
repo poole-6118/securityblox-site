@@ -1,5 +1,6 @@
 import { CheckCircle, Award, Users, Shield, ArrowRight } from 'lucide-react';
 import MobileNav from '../components/MobileNav';
+import ServicesDropdown from '../components/ServicesDropdown';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -14,7 +15,7 @@ export default function AboutPage() {
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <ServicesDropdown />
             <Link href="/about" className="text-white">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
