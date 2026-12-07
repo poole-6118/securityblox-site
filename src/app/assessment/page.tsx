@@ -189,13 +189,35 @@ export default function AssessmentPage() {
   };
 
   // Validate and submit email
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
       setEmailError('Please enter a valid email address');
       return;
     }
     setEmailError('');
+    
+    // Calculate results for HubSpot
+    const { functionScores, overallScore, gaps } = calculateResults();
+    
+    // Send to HubSpot (non-blocking)
+    try {
+      fetch('/api/assessment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          company,
+          overallScore,
+          maturityLevel: getMaturityLabel(overallScore),
+          topGaps: gaps.slice(0, 5).map(g => ({ name: g.name, function: g.function, rating: g.rating })),
+          functionScores: functionScores.map(f => ({ name: f.name, score: f.score })),
+        }),
+      }).catch(err => console.error('HubSpot sync error:', err));
+    } catch (err) {
+      console.error('HubSpot sync error:', err);
+    }
+    
     setState('results');
   };
 
