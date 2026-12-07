@@ -17,17 +17,26 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'CRM not configured' }, { status: 500 });
     }
 
-    // Format gaps for HubSpot
+    // Format assessment summary for notes
     const gapsText = topGaps?.slice(0, 5).map((g: { name: string; function: string; rating: number }) => 
-      `${g.name} (${g.function}): Level ${g.rating}`
-    ).join('; ') || 'None identified';
+      `• ${g.name} (${g.function}): Level ${g.rating}`
+    ).join('\n') || 'None identified';
 
-    // Format function scores
     const scoresText = functionScores?.map((f: { name: string; score: number }) => 
-      `${f.name}: ${f.score.toFixed(1)}`
-    ).join('; ') || '';
+      `• ${f.name}: ${f.score.toFixed(1)}/5`
+    ).join('\n') || '';
 
-    // Create contact in HubSpot
+    const assessmentNote = `SECURITY ASSESSMENT COMPLETED
+Date: ${new Date().toLocaleDateString()}
+Overall Score: ${overallScore?.toFixed(1) || 'N/A'}/5 (${maturityLevel || 'Unknown'})
+
+Function Scores:
+${scoresText}
+
+Top Gaps:
+${gapsText}`;
+
+    // Create contact in HubSpot with standard fields only
     const response = await fetch(HUBSPOT_API, {
       method: 'POST',
       headers: {
@@ -39,33 +48,57 @@ export async function POST(request: NextRequest) {
           email,
           company: company || '',
           lifecyclestage: 'lead',
-          leadsource: 'Security Assessment',
-          // Custom properties (you may need to create these in HubSpot)
-          assessment_score: overallScore?.toFixed(1) || '',
-          assessment_maturity: maturityLevel || '',
-          assessment_gaps: gapsText,
-          assessment_function_scores: scoresText,
-          assessment_date: new Date().toISOString().split('T')[0],
+          hs_lead_status: 'NEW',
         },
       }),
     });
+
+    let contactId: string;
 
     if (!response.ok) {
       const error = await response.json();
       console.error('HubSpot error:', error);
       
-      // If contact already exists, try to update instead
+      // If contact already exists, get their ID
       if (error.category === 'CONFLICT') {
-        return NextResponse.json({ success: true, message: 'Contact already exists' });
+        const existingId = error.message?.match(/ID: (\d+)/)?.[1];
+        if (existingId) {
+          contactId = existingId;
+        } else {
+          return NextResponse.json({ success: true, message: 'Contact already exists' });
+        }
+      } else {
+        return NextResponse.json({ error: 'Failed to create contact' }, { status: 500 });
       }
-      
-      return NextResponse.json({ error: 'Failed to create contact' }, { status: 500 });
+    } else {
+      const data = await response.json();
+      contactId = data.id;
     }
 
-    const data = await response.json();
+    // Add a note with assessment details
+    if (contactId) {
+      await fetch('https://api.hubapi.com/crm/v3/objects/notes', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${HUBSPOT_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          properties: {
+            hs_note_body: assessmentNote,
+            hs_timestamp: new Date().toISOString(),
+          },
+          associations: [{
+            to: { id: contactId },
+            types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }]
+          }]
+        }),
+      }).catch(err => console.error('Note creation error:', err));
+    }
+
     return NextResponse.json({ 
       success: true, 
-      contactId: data.id,
+      contactId,
       message: 'Contact created successfully' 
     });
 
@@ -74,5 +107,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
-// Trigger rebuild for env vars
-
