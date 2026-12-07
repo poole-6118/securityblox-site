@@ -38,11 +38,11 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 blur-3xl animate-morph"></div>
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 blur-3xl animate-morph" style={{animationDelay: '2s'}}></div>
         
-        {/* Rotating rings - more visible */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none hidden md:block">
+        {/* Rotating rings - visible on all screens */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] md:w-[600px] md:h-[600px] pointer-events-none">
           <div className="absolute inset-0 border-2 border-blue-500/30 rounded-full animate-rotate"></div>
-          <div className="absolute inset-12 border-2 border-blue-400/40 rounded-full animate-rotate-reverse"></div>
-          <div className="absolute inset-24 border-2 border-blue-500/30 rounded-full animate-rotate" style={{animationDuration: '15s'}}></div>
+          <div className="absolute inset-6 sm:inset-10 md:inset-12 border-2 border-blue-400/40 rounded-full animate-rotate-reverse"></div>
+          <div className="absolute inset-12 sm:inset-20 md:inset-24 border-2 border-blue-500/30 rounded-full animate-rotate" style={{animationDuration: '15s'}}></div>
           
           {/* Orbiting dots - larger */}
           <div className="absolute top-1/2 left-1/2 w-4 h-4 bg-blue-500 rounded-full animate-orbit shadow-lg shadow-blue-500/50" style={{animationDuration: '12s'}}></div>
