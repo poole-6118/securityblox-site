@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, CheckCircle, ArrowRight, Shield, FileCheck, Zap, Users, Lock, Search } from 'lucide-react';
 import MobileNav from './components/MobileNav';
+import ServicesDropdown from './components/ServicesDropdown';
 
 export default function Home() {
   return (
@@ -14,7 +15,7 @@ export default function Home() {
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             <Link href="/" className="text-white">Home</Link>
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <ServicesDropdown />
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
